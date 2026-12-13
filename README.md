@@ -11,7 +11,7 @@ Official companion code and reproducibility archive for the manuscript:
 > *IRIT (UMR 5505 CNRS, Université de Toulouse / Université Toulouse Capitole) · AUMOVIO · UMMISCO (IRD, Sorbonne Université)*  
 > *Submitted to Engineering Applications of Artificial Intelligence (Elsevier).*
 
-This archive consolidates the core PyTorch/SMT implementations from Clément Blanco-Volle's doctoral dissertation (upstream thesis repository: [`cblancovolle/k-cell`](https://github.com/cblancovolle/k-cell)) together with the full reproducible benchmark suites and the supplementary ablation, neural-baseline, and noisy-sensor MPC evaluation scripts (`E1`, `E2`, `E3`).
+This archive consolidates the core PyTorch/SMT implementations from Clément Blanco-Volle's doctoral dissertation (*Adaptive control through socially emergent learning of an ensemble of local expert agents*, Université de Toulouse, 2026, NNT: `2026UTLSS077`, [`tel-05882018`](https://theses.hal.science/tel-05882018/)) together with the full reproducible benchmark suites and the supplementary ablation, neural-baseline, and noisy-sensor MPC evaluation scripts (`E1`, `E2`, `E3`).
 
 ---
 
@@ -62,7 +62,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-> **Note on the optional LWPR baseline:** The third-party C/Python **LWPR** package (Klanke & Vijayakumar, LGPL) is not redistributed in this BSD-3-Clause repository. All `kCELL`, `gpCELL`, `mpCELL`, `Online MLP`, `Online Deep Ensemble`, `River` (`AHT`, `Mondrian Forest`), and `E1`–`E3` scripts run out of the box without LWPR. To re-execute the LWPR comparison cells in the SARCOS notebooks, install LWPR from [`lhlmgr/lwpr`](https://github.com/lhlmgr/lwpr) (or from the upstream thesis repository [`cblancovolle/k-cell`](https://github.com/cblancovolle/k-cell)).
+> **Note on the optional LWPR baseline:** The third-party C/Python **LWPR** package (Klanke & Vijayakumar, LGPL) is not redistributed in this BSD-3-Clause repository. All `kCELL`, `gpCELL`, `mpCELL`, `Online MLP`, `Online Deep Ensemble`, `River` (`AHT`, `Mondrian Forest`), and `E1`–`E3` scripts run out of the box without LWPR. To re-execute the LWPR comparison cells in the SARCOS notebooks, install LWPR from [`lhlmgr/lwpr`](https://github.com/lhlmgr/lwpr).
 
 ---
 
@@ -141,10 +141,14 @@ If you use this code or experimental benchmarks in your research, please cite:
 }
 
 @phdthesis{blanco2026phd,
-  title  = {Towards Adaptive Cooperative Human-Robot Interaction: From Decentralized Online Learning to Adaptive Predictive Control},
-  author = {Blanco-Volle, Cl{\'e}ment},
+  title  = {Adaptive Control through Socially Emergent Learning of an Ensemble of Local Expert Agents},
+  author = {{Blanco-Volle}, Cl{\'e}ment},
   school = {Universit{\'e} de Toulouse},
-  year   = {2026}
+  type   = {Doctoral dissertation},
+  year   = {2026},
+  number = {2026UTLSS077},
+  url    = {https://theses.hal.science/tel-05882018/},
+  note   = {NNT: 2026UTLSS077; HAL: tel-05882018}
 }
 ```
 

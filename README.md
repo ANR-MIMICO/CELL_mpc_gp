@@ -47,7 +47,7 @@ The **Context Ensemble Local Learning (CELL)** framework is a parametrically dec
 ## Repository Structure
 
 ```text
-CELL_mcp_gp/
+CELL_mpc_gp/
 ├── cell/                          # kCELL core (LinearAgent, RLS, Welford, OnlineTrainer, PCA)
 ├── mpcell/                        # MPC integration (quasi-LPV SQP-OSQP, CEM, MPPI, introspection wrappers)
 ├── sgp_cell/                      # gpCELL core (local SMT/GPX, GPyTorch & sklearn GP experts, AIC)
@@ -73,8 +73,8 @@ CELL_mcp_gp/
 Tested with **Python 3.10–3.12** (CPU or CUDA-enabled PyTorch):
 
 ```bash
-git clone https://github.com/ANR-MIMICO/CELL_mcp_gp.git
-cd CELL_mcp_gp
+git clone https://github.com/ANR-MIMICO/CELL_mpc_gp.git
+cd CELL_mpc_gp
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows:     .venv\Scripts\activate
@@ -156,7 +156,7 @@ If you use this code or experimental benchmarks in your research, please cite:
   author  = {Blanco-Volle, Cl{\'e}ment and Saves, Paul and Verstaevel, Nicolas and Combettes, St{\'e}phanie and Povlovitsch Seixas, Michel},
   journal = {Engineering Applications of Artificial Intelligence (submitted)},
   year    = {2026},
-  url     = {https://github.com/ANR-MIMICO/CELL_mcp_gp}
+  url     = {https://github.com/ANR-MIMICO/CELL_mpc_gp}
 }
 
 @phdthesis{blanco2026phd,

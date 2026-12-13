@@ -70,39 +70,39 @@ pip install -r requirements.txt
 
 All three standalone scripts in `notebooks/final_experiments/eaai_experiments/` use relative paths and write verified JSON summaries directly alongside the scripts.
 
-### 1. `E3` — Online MLP & Online Deep Ensemble (5× MLP) on SARCOS (Tables 3 & 4)
-Evaluates PyTorch `Online MLP (2×128)` and `Online Deep Ensemble (5× MLP 2×128)` with online Welford input/output standardization on the exact 44,484-step single-pass SARCOS stream and 4,449-sample test set:
+### 1. `E3` — Sequential Batch-1 MSE MLP & 5× MLP Ensemble on SARCOS (Tables 3 & 4)
+Evaluates PyTorch `Sequential MLP (2×128, batch-1 MSE)` and `Sequential 5× MLP Ensemble (batch-1 MSE, epistemic disagreement only, without replay or Gaussian NLL heads)` with online Welford input/output standardization on the exact 44,484-step single-pass SARCOS stream and 4,449-sample test set:
 
 ```bash
 python notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py
 ```
 
-| Model | Preq. AUC | Test MAE | Test RMSE | Mean $\pm 2\sigma$ PICP | Var–Err Spearman $\rho$ |
+| Model | Signed-Mean Preq. Err. (Exact Preq. MAE) | Test MAE | Test RMSE | Mean $\pm 2\sigma$ Marginal PICP | Pooled Spearman $\rho$ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Online MLP (2×128, Adam) | 1.26 | 4.04 | 5.44 | — | — |
-| Online Deep Ensemble (5× MLP) | 0.98 | 3.93 | 5.45 | 0.583 | +0.58 |
-| **kCELL** *(notebook)* | 1.72 | 0.91 | 1.94 | — | — |
-| **gpCELL** *(notebook)* | 0.55 | **0.38** | **1.00** | **0.955** *(0.951–0.959)* | **+0.94** |
+| Sequential MLP (2×128, batch-1 MSE) | 1.26 (2.48) | 4.04 | 5.44 | — | — |
+| Sequential 5× MLP Ensemble (batch-1 MSE) | 0.98 (1.95) | 3.93 | 5.45 | 0.583 | +0.58 |
+| **kCELL** *(notebook, step 44k / E1 step 44.5k)* | 1.72 (3.39) | 0.91 (0.90) | **1.94** (1.91) | — | — |
+| **gpCELL** *(notebook, step 44k)* | 2.96 | **0.38** | 2.08 | **0.955** *(0.951–0.959)* | **+0.94** |
 
 ### 2. `E1` — Per-Rule Ablation of `kCELL` on SARCOS in Native `float64` (Table 5)
-Isolates each social and geometric mechanism (*gain guard*, RLS forgetting $\gamma$, Welford covariance update, *Uselessness* pruning) over the full 44,484-step SARCOS stream:
+Isolates each social and geometric mechanism (*gain guard*, RLS forgetting $\gamma$, Welford covariance update, *Uselessness* pruning) over the full 44,484-step SARCOS stream (3-thread CPU, Intel Core Ultra 9 185H):
 
 ```bash
-python notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py
+python notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py --threads 3
 ```
 
-| Variant | Preq. AUC | Test MAE | Test RMSE | Active Agents |
-| :--- | :---: | :---: | :---: | :---: |
-| `full_kcell` *(reference)* | 1.72 | 0.896 | 1.908 | 1,323 |
-| `no_gain_guard` ($\tau_{\text{gain}} = -\infty$) | 1.67 | 0.963 (+7.5%) | 2.012 (+5.4%) | 1,288 |
-| `no_rls_forgetting` ($\gamma = 1.0$) | 1.68 | 0.928 (+3.5%) | 2.069 (+8.4%) | 1,332 |
-| `no_welford_shape` (frozen $\Sigma_i$) | 1.64 | 0.630 (−29.8%) | 1.471 (−22.9%) | 1,568 (+18.5%) |
-| `no_pruning` ($\tau_{\text{conf}} = -10^9$) | 1.91 (+10.7%) | 0.541 (−39.6%) | 1.252 (−34.4%) | 1,677 (+26.8%) |
+| Variant | Preq. Err. | Exact Preq. MAE | Test MAE | Test RMSE | Active Agents |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `full_kcell` *(reference)* | 1.72 | 3.39 | 0.896 | 1.908 | 1,323 |
+| `no_gain_guard` ($\tau_{\text{gain}} = -10^9$) | 1.67 | 3.30 | 0.963 (+7.5%) | 2.012 (+5.4%) | 1,288 |
+| `no_rls_forgetting` ($\gamma = 1.0$) | 1.68 | 3.42 | 0.928 (+3.5%) | 2.069 (+8.4%) | 1,332 |
+| `no_welford_shape` (frozen $\Sigma_i$) | 1.64 | 3.22 | 0.630 (−29.8%) | 1.471 (−22.9%) | 1,568 (+18.5%) |
+| `no_pruning` ($\tau_{\text{conf}} = -10^9$) | 1.91 | 4.03 | 0.541 (−39.6%) | 1.252 (−34.4%) | 1,677 (+26.8%) |
 
 *(Numerical precision note: keep native `float64` precision for SARCOS inputs to avoid $22 \times 22$ RLS inverse-correlation drift.)*
 
-### 3. `E2` — Sensor-Noise Robustness of Conservative SQP-OSQP MPC (Table 7)
-Evaluates frozen-weight Conservative SQP-OSQP MPC ($T = 20$) across the exact $30 \times 30$ Inverted Pendulum initial-state grid $\times 10\ \lambda$ weights $\times 4$ Gaussian sensor noise levels $\sigma \in \{0.00, 0.02, 0.05, 0.10\}$ (**36,000 rollouts**, 0 solver failures):
+### 3. `E2` — Initial-State Sensor-Noise Robustness of Conservative Single-Shot Quasi-LPV OSQP Trajectory Optimization (Table 7)
+Evaluates the frozen 533-agent kCELL model inside single-shot 20-step open-loop quasi-LPV OSQP trajectory planning (`k_reg=1`, `line_search=False`, `error_on_fail=False`, 5 QP iters; 67.9–87.6 ms/plan on 2-thread CPU) across the exact $30 \times 30$ Pendulum initial-state grid $\times 10\ \lambda$ weights $\times 4$ initial-state Gaussian noise levels $\sigma \in \{0.00, 0.02, 0.05, 0.10\}$ (**36,000 open-loop rollouts**):
 
 ```bash
 python notebooks/final_experiments/eaai_experiments/exp_E2_conservative_mpc_noise.py

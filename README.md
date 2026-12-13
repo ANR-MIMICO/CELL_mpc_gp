@@ -1,4 +1,4 @@
-# CELL_mcp_gp — Kernelized Context Ensemble Local Learning (`kCELL`, `mpCELL`, `gpCELL`)
+# CELL_mpc_gp — Kernelized Context Ensemble Local Learning (`kCELL`, `mpCELL`, `gpCELL`)
 
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)

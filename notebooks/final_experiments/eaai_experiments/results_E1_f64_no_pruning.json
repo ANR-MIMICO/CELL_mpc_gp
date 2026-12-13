@@ -1,0 +1,65 @@
+{
+  "no_pruning": {
+    "variant": "no_pruning",
+    "n_train": 44484,
+    "test_mae": 0.5412,
+    "test_rmse": 1.252,
+    "preq_auc_notebook": 1.9082,
+    "preq_mae_mean": 4.032,
+    "final_agents": 1677,
+    "total_created": 1677,
+    "total_destroyed": 0,
+    "runtime_sec": 3211.11,
+    "throughput_it_s": 13.85,
+    "history": [
+      {
+        "step": 5000,
+        "mae": 10.4383,
+        "rmse": 15.9431,
+        "n_agents": 201
+      },
+      {
+        "step": 10000,
+        "mae": 9.4068,
+        "rmse": 15.4609,
+        "n_agents": 410
+      },
+      {
+        "step": 15000,
+        "mae": 8.5039,
+        "rmse": 14.6362,
+        "n_agents": 630
+      },
+      {
+        "step": 20000,
+        "mae": 5.3016,
+        "rmse": 10.3849,
+        "n_agents": 838
+      },
+      {
+        "step": 25000,
+        "mae": 3.7503,
+        "rmse": 8.0431,
+        "n_agents": 1050
+      },
+      {
+        "step": 30000,
+        "mae": 1.9979,
+        "rmse": 4.5565,
+        "n_agents": 1266
+      },
+      {
+        "step": 35000,
+        "mae": 1.4615,
+        "rmse": 3.6919,
+        "n_agents": 1483
+      },
+      {
+        "step": 40000,
+        "mae": 0.4982,
+        "rmse": 1.1335,
+        "n_agents": 1672
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "no_rls_forgetting": {
+    "variant": "no_rls_forgetting",
+    "n_train": 44484,
+    "test_mae": 0.9279,
+    "test_rmse": 2.0693,
+    "preq_auc_notebook": 1.6831,
+    "preq_mae_mean": 3.4214,
+    "final_agents": 1332,
+    "total_created": 2004,
+    "total_destroyed": 672,
+    "runtime_sec": 2372.42,
+    "throughput_it_s": 18.75,
+    "history": [
+      {
+        "step": 5000,
+        "mae": 7.9065,
+        "rmse": 12.1664,
+        "n_agents": 162
+      },
+      {
+        "step": 10000,
+        "mae": 6.718,
+        "rmse": 11.54,
+        "n_agents": 338
+      },
+      {
+        "step": 15000,
+        "mae": 6.2049,
+        "rmse": 11.1976,
+        "n_agents": 522
+      },
+      {
+        "step": 20000,
+        "mae": 3.5701,
+        "rmse": 6.695,
+        "n_agents": 650
+      },
+      {
+        "step": 25000,
+        "mae": 2.5816,
+        "rmse": 4.7492,
+        "n_agents": 827
+      },
+      {
+        "step": 30000,
+        "mae": 1.8985,
+        "rmse": 3.7664,
+        "n_agents": 955
+      },
+      {
+        "step": 35000,
+        "mae": 1.7027,
+        "rmse": 3.5667,
+        "n_agents": 1067
+      },
+      {
+        "step": 40000,
+        "mae": 1.0863,
+        "rmse": 2.28,
+        "n_agents": 1220
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "full_kcell": {
+    "variant": "full_kcell",
+    "n_train": 44484,
+    "test_mae": 0.8963,
+    "test_rmse": 1.9083,
+    "preq_auc_notebook": 1.7235,
+    "preq_mae_mean": 3.3885,
+    "final_agents": 1323,
+    "total_created": 2004,
+    "total_destroyed": 681,
+    "runtime_sec": 2389.58,
+    "throughput_it_s": 18.62,
+    "history": [
+      {
+        "step": 5000,
+        "mae": 7.9961,
+        "rmse": 12.5552,
+        "n_agents": 164
+      },
+      {
+        "step": 10000,
+        "mae": 6.8629,
+        "rmse": 11.9786,
+        "n_agents": 336
+      },
+      {
+        "step": 15000,
+        "mae": 6.3853,
+        "rmse": 11.7165,
+        "n_agents": 520
+      },
+      {
+        "step": 20000,
+        "mae": 3.5089,
+        "rmse": 6.5808,
+        "n_agents": 648
+      },
+      {
+        "step": 25000,
+        "mae": 2.5151,
+        "rmse": 4.5208,
+        "n_agents": 825
+      },
+      {
+        "step": 30000,
+        "mae": 1.8379,
+        "rmse": 3.5367,
+        "n_agents": 953
+      },
+      {
+        "step": 35000,
+        "mae": 1.6431,
+        "rmse": 3.3253,
+        "n_agents": 1065
+      },
+      {
+        "step": 40000,
+        "mae": 1.1366,
+        "rmse": 2.4165,
+        "n_agents": 1216
+      }
+    ]
+  }
+}

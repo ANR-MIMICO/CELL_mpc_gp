@@ -1,0 +1,317 @@
+﻿{
+    "full_kcell":  {
+                       "variant":  "full_kcell",
+                       "n_train":  44484,
+                       "test_mae":  0.8963,
+                       "test_rmse":  1.9083,
+                       "preq_auc_notebook":  1.7235,
+                       "preq_mae_mean":  3.3885,
+                       "final_agents":  1323,
+                       "total_created":  2004,
+                       "total_destroyed":  681,
+                       "runtime_sec":  2389.58,
+                       "throughput_it_s":  18.62,
+                       "history":  [
+                                       {
+                                           "step":  5000,
+                                           "mae":  7.9961,
+                                           "rmse":  12.5552,
+                                           "n_agents":  164
+                                       },
+                                       {
+                                           "step":  10000,
+                                           "mae":  6.8629,
+                                           "rmse":  11.9786,
+                                           "n_agents":  336
+                                       },
+                                       {
+                                           "step":  15000,
+                                           "mae":  6.3853,
+                                           "rmse":  11.7165,
+                                           "n_agents":  520
+                                       },
+                                       {
+                                           "step":  20000,
+                                           "mae":  3.5089,
+                                           "rmse":  6.5808,
+                                           "n_agents":  648
+                                       },
+                                       {
+                                           "step":  25000,
+                                           "mae":  2.5151,
+                                           "rmse":  4.5208,
+                                           "n_agents":  825
+                                       },
+                                       {
+                                           "step":  30000,
+                                           "mae":  1.8379,
+                                           "rmse":  3.5367,
+                                           "n_agents":  953
+                                       },
+                                       {
+                                           "step":  35000,
+                                           "mae":  1.6431,
+                                           "rmse":  3.3253,
+                                           "n_agents":  1065
+                                       },
+                                       {
+                                           "step":  40000,
+                                           "mae":  1.1366,
+                                           "rmse":  2.4165,
+                                           "n_agents":  1216
+                                       }
+                                   ]
+                   },
+    "no_gain_guard":  {
+                          "variant":  "no_gain_guard",
+                          "n_train":  44484,
+                          "test_mae":  0.9631,
+                          "test_rmse":  2.0115,
+                          "preq_auc_notebook":  1.6713,
+                          "preq_mae_mean":  3.3019,
+                          "final_agents":  1288,
+                          "total_created":  2017,
+                          "total_destroyed":  729,
+                          "runtime_sec":  2265.28,
+                          "throughput_it_s":  19.64,
+                          "history":  [
+                                          {
+                                              "step":  5000,
+                                              "mae":  7.8752,
+                                              "rmse":  12.2686,
+                                              "n_agents":  158
+                                          },
+                                          {
+                                              "step":  10000,
+                                              "mae":  6.3467,
+                                              "rmse":  10.7035,
+                                              "n_agents":  334
+                                          },
+                                          {
+                                              "step":  15000,
+                                              "mae":  5.9932,
+                                              "rmse":  10.519,
+                                              "n_agents":  501
+                                          },
+                                          {
+                                              "step":  20000,
+                                              "mae":  3.4435,
+                                              "rmse":  6.296,
+                                              "n_agents":  634
+                                          },
+                                          {
+                                              "step":  25000,
+                                              "mae":  2.6297,
+                                              "rmse":  4.7977,
+                                              "n_agents":  812
+                                          },
+                                          {
+                                              "step":  30000,
+                                              "mae":  1.8839,
+                                              "rmse":  3.5886,
+                                              "n_agents":  930
+                                          },
+                                          {
+                                              "step":  35000,
+                                              "mae":  1.7205,
+                                              "rmse":  3.3919,
+                                              "n_agents":  1023
+                                          },
+                                          {
+                                              "step":  40000,
+                                              "mae":  1.1297,
+                                              "rmse":  2.2753,
+                                              "n_agents":  1183
+                                          }
+                                      ]
+                      },
+    "no_rls_forgetting":  {
+                              "variant":  "no_rls_forgetting",
+                              "n_train":  44484,
+                              "test_mae":  0.9279,
+                              "test_rmse":  2.0693,
+                              "preq_auc_notebook":  1.6831,
+                              "preq_mae_mean":  3.4214,
+                              "final_agents":  1332,
+                              "total_created":  2004,
+                              "total_destroyed":  672,
+                              "runtime_sec":  2372.42,
+                              "throughput_it_s":  18.75,
+                              "history":  [
+                                              {
+                                                  "step":  5000,
+                                                  "mae":  7.9065,
+                                                  "rmse":  12.1664,
+                                                  "n_agents":  162
+                                              },
+                                              {
+                                                  "step":  10000,
+                                                  "mae":  6.718,
+                                                  "rmse":  11.54,
+                                                  "n_agents":  338
+                                              },
+                                              {
+                                                  "step":  15000,
+                                                  "mae":  6.2049,
+                                                  "rmse":  11.1976,
+                                                  "n_agents":  522
+                                              },
+                                              {
+                                                  "step":  20000,
+                                                  "mae":  3.5701,
+                                                  "rmse":  6.695,
+                                                  "n_agents":  650
+                                              },
+                                              {
+                                                  "step":  25000,
+                                                  "mae":  2.5816,
+                                                  "rmse":  4.7492,
+                                                  "n_agents":  827
+                                              },
+                                              {
+                                                  "step":  30000,
+                                                  "mae":  1.8985,
+                                                  "rmse":  3.7664,
+                                                  "n_agents":  955
+                                              },
+                                              {
+                                                  "step":  35000,
+                                                  "mae":  1.7027,
+                                                  "rmse":  3.5667,
+                                                  "n_agents":  1067
+                                              },
+                                              {
+                                                  "step":  40000,
+                                                  "mae":  1.0863,
+                                                  "rmse":  2.28,
+                                                  "n_agents":  1220
+                                              }
+                                          ]
+                          },
+    "no_welford_shape":  {
+                             "variant":  "no_welford_shape",
+                             "n_train":  44484,
+                             "test_mae":  0.6295,
+                             "test_rmse":  1.4707,
+                             "preq_auc_notebook":  1.6389,
+                             "preq_mae_mean":  3.2189,
+                             "final_agents":  1568,
+                             "total_created":  2004,
+                             "total_destroyed":  436,
+                             "runtime_sec":  2796.06,
+                             "throughput_it_s":  15.91,
+                             "history":  [
+                                             {
+                                                 "step":  5000,
+                                                 "mae":  7.7385,
+                                                 "rmse":  12.197,
+                                                 "n_agents":  194
+                                             },
+                                             {
+                                                 "step":  10000,
+                                                 "mae":  6.3061,
+                                                 "rmse":  10.9738,
+                                                 "n_agents":  389
+                                             },
+                                             {
+                                                 "step":  15000,
+                                                 "mae":  5.7866,
+                                                 "rmse":  10.5702,
+                                                 "n_agents":  596
+                                             },
+                                             {
+                                                 "step":  20000,
+                                                 "mae":  3.2276,
+                                                 "rmse":  6.1841,
+                                                 "n_agents":  742
+                                             },
+                                             {
+                                                 "step":  25000,
+                                                 "mae":  2.3762,
+                                                 "rmse":  4.3343,
+                                                 "n_agents":  928
+                                             },
+                                             {
+                                                 "step":  30000,
+                                                 "mae":  1.7316,
+                                                 "rmse":  3.4645,
+                                                 "n_agents":  1079
+                                             },
+                                             {
+                                                 "step":  35000,
+                                                 "mae":  1.51,
+                                                 "rmse":  3.2116,
+                                                 "n_agents":  1217
+                                             },
+                                             {
+                                                 "step":  40000,
+                                                 "mae":  0.823,
+                                                 "rmse":  1.8099,
+                                                 "n_agents":  1413
+                                             }
+                                         ]
+                         },
+    "no_pruning":  {
+                       "variant":  "no_pruning",
+                       "n_train":  44484,
+                       "test_mae":  0.5412,
+                       "test_rmse":  1.252,
+                       "preq_auc_notebook":  1.9082,
+                       "preq_mae_mean":  4.032,
+                       "final_agents":  1677,
+                       "total_created":  1677,
+                       "total_destroyed":  0,
+                       "runtime_sec":  3211.11,
+                       "throughput_it_s":  13.85,
+                       "history":  [
+                                       {
+                                           "step":  5000,
+                                           "mae":  10.4383,
+                                           "rmse":  15.9431,
+                                           "n_agents":  201
+                                       },
+                                       {
+                                           "step":  10000,
+                                           "mae":  9.4068,
+                                           "rmse":  15.4609,
+                                           "n_agents":  410
+                                       },
+                                       {
+                                           "step":  15000,
+                                           "mae":  8.5039,
+                                           "rmse":  14.6362,
+                                           "n_agents":  630
+                                       },
+                                       {
+                                           "step":  20000,
+                                           "mae":  5.3016,
+                                           "rmse":  10.3849,
+                                           "n_agents":  838
+                                       },
+                                       {
+                                           "step":  25000,
+                                           "mae":  3.7503,
+                                           "rmse":  8.0431,
+                                           "n_agents":  1050
+                                       },
+                                       {
+                                           "step":  30000,
+                                           "mae":  1.9979,
+                                           "rmse":  4.5565,
+                                           "n_agents":  1266
+                                       },
+                                       {
+                                           "step":  35000,
+                                           "mae":  1.4615,
+                                           "rmse":  3.6919,
+                                           "n_agents":  1483
+                                       },
+                                       {
+                                           "step":  40000,
+                                           "mae":  0.4982,
+                                           "rmse":  1.1335,
+                                           "n_agents":  1672
+                                       }
+                                   ]
+                   }
+}

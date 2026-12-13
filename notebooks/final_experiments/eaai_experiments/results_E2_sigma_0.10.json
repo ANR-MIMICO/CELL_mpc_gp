@@ -1,0 +1,84 @@
+{
+  "sigma_0.10": {
+    "0.0": {
+      "grid_states": 900,
+      "mean_mae": 0.2972,
+      "step19_mae": 0.6287,
+      "mean_cost": 106.87,
+      "median_cost": 117.9,
+      "runtime_sec": 67.79
+    },
+    "0.0001": {
+      "grid_states": 900,
+      "mean_mae": 0.2996,
+      "step19_mae": 0.6495,
+      "mean_cost": 106.64,
+      "median_cost": 118.03,
+      "runtime_sec": 61.09
+    },
+    "0.0005": {
+      "grid_states": 900,
+      "mean_mae": 0.2942,
+      "step19_mae": 0.6236,
+      "mean_cost": 107.38,
+      "median_cost": 118.22,
+      "runtime_sec": 66.04
+    },
+    "0.001": {
+      "grid_states": 900,
+      "mean_mae": 0.296,
+      "step19_mae": 0.6313,
+      "mean_cost": 107.81,
+      "median_cost": 117.93,
+      "runtime_sec": 73.03
+    },
+    "0.005": {
+      "grid_states": 900,
+      "mean_mae": 0.2804,
+      "step19_mae": 0.5702,
+      "mean_cost": 109.83,
+      "median_cost": 118.02,
+      "runtime_sec": 71.03
+    },
+    "0.01": {
+      "grid_states": 900,
+      "mean_mae": 0.2775,
+      "step19_mae": 0.5628,
+      "mean_cost": 111.19,
+      "median_cost": 118.7,
+      "runtime_sec": 70.98
+    },
+    "0.05": {
+      "grid_states": 900,
+      "mean_mae": 0.2625,
+      "step19_mae": 0.4917,
+      "mean_cost": 114.91,
+      "median_cost": 120.45,
+      "runtime_sec": 75.99
+    },
+    "0.1": {
+      "grid_states": 900,
+      "mean_mae": 0.2564,
+      "step19_mae": 0.4757,
+      "mean_cost": 116.31,
+      "median_cost": 121.29,
+      "runtime_sec": 70.94
+    },
+    "0.5": {
+      "grid_states": 900,
+      "mean_mae": 0.2549,
+      "step19_mae": 0.4631,
+      "mean_cost": 117.8,
+      "median_cost": 121.85,
+      "runtime_sec": 69.42
+    },
+    "1.0": {
+      "grid_states": 900,
+      "mean_mae": 0.2536,
+      "step19_mae": 0.4555,
+      "mean_cost": 117.8,
+      "median_cost": 121.65,
+      "runtime_sec": 69.45
+    }
+  }
+}

@@ -31,8 +31,8 @@ The **Context Ensemble Local Learning (CELL)** framework is a parametrically dec
 | :--- | :--- | :--- |
 | **Sec. 3.2, Alg. 1, Table 2** | `kCELL` formalism, RLS, Welford, LOO social rules | `cell/trainers/online_trainer.py`, `cell/agents/linear_agent.py`, `cell/common/rls.py`, `cell/common/welford.py` |
 | **Sec. 3.3, Table 2** | `gpCELL` local GPs (SMT GPX), `inv_influence`, WTA | `sgp_cell/trainers/online_trainer.py`, `sgp_cell/agents/multioutput_smt_agent.py` |
-| **Sec. 3.4.1, Tables 3–4, Fig. 4, Fig. C.1** | SARCOS 21D$\to$7D stationary benchmark (`kCELL`, `gpCELL`, classical baselines, PICP & Spearman $\rho$) | `notebooks/final_experiments/online_stationary_modeling/online_stationary_modeling.ipynb`, `notebooks/final_experiments/online_stationary_modeling_gp_cell/online_stationary_modeling.ipynb` |
-| **Sec. 3.4.1, Tables 3–4 (E3)** | Sequential batch-1 MSE MLP & 5$\times$ MLP Ensemble on SARCOS | `notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py`, `results_E3_deep_ensemble.json` |
+| **Sec. 3.4.1, Tables 3–4, Fig. 4, Fig. C.1** | SARCOS 21D → 7D stationary benchmark (`kCELL`, `gpCELL`, classical baselines, PICP & Spearman $\rho$) | `notebooks/final_experiments/online_stationary_modeling/online_stationary_modeling.ipynb`, `notebooks/final_experiments/online_stationary_modeling_gp_cell/online_stationary_modeling.ipynb` |
+| **Sec. 3.4.1, Tables 3–4 (E3)** | Sequential batch-1 MSE MLP & 5× MLP Ensemble on SARCOS | `notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py`, `results_E3_deep_ensemble.json` |
 | **Sec. 3.4.1, Table 5 (E1)** | Per-rule ablation of `kCELL` on SARCOS (`float64`) | `notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py`, `results_E1_kcell_ablation.json` |
 | **Sec. 3.4.2, Fig. 5, Fig. C.2** | Non-stationary MuJoCo gravity shifts: Hopper (23,614 steps total) & Inverted Pendulum (10,000 steps/regime) | `notebooks/final_experiments/online_nonstationary_modeling/multidynamics_training_comparison_hopper.ipynb`, `multidynamics_training_comparison_invertedpendulum.ipynb` |
 | **Sec. 4.1–4.2, App. A** | Quasi-LPV OSQP sequential QP, CEM/MPPI, introspective costs | `mpcell/controllers/sqp_controller.py`, `mpcell/controllers/cem_controller.py`, `mpcell/wrappers/batch_prediction_wrapper.py` |
@@ -118,7 +118,7 @@ python notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos
 | `no_welford_shape` (frozen $\Sigma_i$) | 1.64 | 3.22 | 0.630 (−29.8%) | 1.471 (−22.9%) | 1,568 (+18.5%) |
 | `no_pruning` ($\tau_{\text{conf}} = -10^9$) | 1.91 | 4.03 | 0.541 (−39.6%) | 1.252 (−34.4%) | 1,677 (+26.8%) |
 
-*(Numerical precision note: keep native `float64` precision for SARCOS inputs to avoid $22 \times 22$ RLS inverse-correlation drift.)*
+*(Numerical precision note: keep native `float64` precision for SARCOS inputs to avoid 22 × 22 RLS inverse-correlation drift.)*
 
 ### 3. `E2` — Initial-State Sensor-Noise Robustness of Conservative Single-Shot Quasi-LPV OSQP Trajectory Optimization (Table 7)
 Evaluates the frozen 533-agent kCELL model inside single-shot 20-step open-loop quasi-LPV OSQP trajectory planning (`k_reg=1`, `line_search=False`, `error_on_fail=False`, 5 QP iters; 67.9–87.6 ms/plan on 2-thread CPU) across the exact $30 \times 30$ Pendulum initial-state grid $\times 10\ \lambda$ weights $\times 4$ initial-state Gaussian noise levels $\sigma \in \{0.00, 0.02, 0.05, 0.10\}$ (**36,000 open-loop rollouts**):
@@ -142,7 +142,7 @@ python notebooks/final_experiments/eaai_experiments/exp_E2_conservative_mpc_nois
 - **Non-stationary MuJoCo (`Hopper` & `InvertedPendulum`)**: run the dataset generators in `notebooks/final_experiments/online_nonstationary_modeling/datasets/` (`generate_variable_datasets_hopper.py`, `generate_variable_datasets_invertedpendulum.py` — pre-trained SAC policies trained for 50k/30k steps are included, producing 23,614 open-loop stream steps on Hopper and 10,000 steps/regime on Inverted Pendulum), then run the corresponding `multidynamics_training_comparison_*.ipynb` notebooks.
 - **GPU vs. R-Trees Scalability**: run the notebooks in `notebooks/final_experiments/gpu_vs_trees/` (indicative Euclidean $\ell_2$ single-query micro-benchmark; uniform run stops at $N \approx 14{,}500$).
 - **Active Exploration MPC (CEM)**: run `notebooks/final_experiments/exploration/state_coverage_pendulum_with_predictive_comparison.ipynb` *(note: `retrieve_state` evaluates `state[0] % 2*np.pi`, affecting histogram binning, while held-out Test MAE `0.034–0.036` is evaluated directly on 27,000 true states)*.
-- **Conservative Exploitation MPC (SQP-OSQP)**: `notebooks/final_experiments/exploitation/model_state_spatialized.th` is included (or regenerate it via `train_model_state_spatialized.ipynb`), then run `conservative_control_exhaustive.ipynb` *(plots $\ell_2$ state error; `exp_E2_conservative_mpc_noise.py` reports per-coordinate $\ell_1$ MAE in Table 7)*.
+- **Conservative Exploitation MPC (SQP-OSQP)**: `notebooks/final_experiments/exploitation/model_state_spatialized.th` is included (or regenerate it via `train_model_state_spatialized.ipynb`), then run `conservative_control_exhaustive.ipynb` *(plots ℓ₂ state error; `exp_E2_conservative_mpc_noise.py` reports per-coordinate ℓ₁ MAE in Table 7)*.
 
 ---
 

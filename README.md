@@ -6,7 +6,7 @@
 
 Official companion code and reproducibility archive for the manuscript:
 
-> **Kernelized Context Ensemble Local Learning: Decentralized Local Expert Agents for Adaptive Control and Uncertainty-Aware Online Modeling**  
+> **Kernelized Context Ensemble Local Learning: Decentralized Local Expert Agents for Predictive Control and Uncertainty-Aware Online Modeling**  
 > Clément Blanco-Volle, Paul Saves, Nicolas Verstaevel, Stéphanie Combettes, and Michel Povlovitsch Seixas  
 > *IRIT (UMR 5505 CNRS, Université de Toulouse / Université Toulouse Capitole) · AUMOVIO · UMMISCO (IRD, Sorbonne Université)*  
 > *Submitted to Engineering Applications of Artificial Intelligence (Elsevier).*
@@ -17,11 +17,30 @@ This archive consolidates the core PyTorch/SMT implementations from Clément Bla
 
 ## Overview
 
-The **Context Ensemble Local Learning (CELL)** framework is an architecturally decentralized Adaptive Multi-Agent System (AMAS) for continuous online modeling, real-time control, and uncertainty quantification:
+The **Context Ensemble Local Learning (CELL)** framework is a parametrically decentralized Adaptive Multi-Agent System (AMAS) for continuous online modeling, predictive control, and uncertainty quantification:
 
-- **`cell/` (`kCELL`)**: Gaussian RBF Mahalanobis spatialization, incremental Welford shape adaptation, forgetting-factor Recursive Least Squares (RLS), and Leave-One-Out (LOO) social feedback rules (*Incompetence*, *Inaccuracy*, *Uselessness*).
-- **`mpcell/` (`mpCELL` / MPC integration)**: GPU memory-pool batch spatialization, frozen-weight local affine linearizations for CasADi/OSQP Sequential Quadratic Programming (SQP), Cross-Entropy Method (CEM) and MPPI controllers, and intrinsic introspection costs ($p_{\text{dist}}$, $p_{\text{disagree}}$, and conditionally convex $q_{\text{dist}}$) for active exploration and conservative exploitation.
-- **`sgp_cell/` (`gpCELL`)**: Model-agnostic extension embedding heterogeneous local Gaussian Processes (Ordinary Kriging via SMT GPX/KRG, GPyTorch/BoTorch, or scikit-learn) regulated by an AIC-inspired marginal-likelihood criterion, minimum-precision swapping (`inv_influence`), and Winner-Take-All (WTA) minimum-variance inference.
+- **`cell/` (`kCELL`)**: Gaussian RBF Mahalanobis spatialization, incremental Welford shape updates, forgetting-factor Recursive Least Squares (RLS), and Leave-One-Out (LOO) social feedback rules (*Incompetence*, *Specialization*, *Inaccuracy*, *Uselessness*).
+- **`mpcell/` (`mpCELL` / MPC integration)**: Frozen-weight local affine linearizations for CasADi/OSQP quasi-LPV sequential quadratic programming (QP), Cross-Entropy Method (CEM) and MPPI controllers, and intrinsic introspection costs ($p_{\text{dist}}$, $p_{\text{disagree}}$, and convex quadratic $q_{\text{dist}}$) for online exploration and single-shot conservative trajectory optimization.
+- **`sgp_cell/` (`gpCELL`)**: Model-agnostic extension embedding heterogeneous local Gaussian Processes (Ordinary Kriging via SMT GPX/KRG, GPyTorch/BoTorch, or scikit-learn) regulated by an AIC-inspired penalized marginal-likelihood heuristic, minimum-precision swapping (`inv_influence`), and Winner-Take-All (WTA) minimum-variance inference.
+
+---
+
+## Paper-to-Repository Correspondence
+
+| Manuscript Element | Description | Code / Notebook / Verified Data |
+| :--- | :--- | :--- |
+| **Sec. 3.2, Alg. 1, Table 2** | `kCELL` formalism, RLS, Welford, LOO social rules | `cell/trainers/online_trainer.py`, `cell/agents/linear_agent.py`, `cell/common/rls.py`, `cell/common/welford.py` |
+| **Sec. 3.3, Table 2** | `gpCELL` local GPs (SMT GPX), `inv_influence`, WTA | `sgp_cell/trainers/online_trainer.py`, `sgp_cell/agents/multioutput_smt_agent.py` |
+| **Sec. 3.4.1, Tables 3–4, Fig. 4, Fig. C.1** | SARCOS 21D$\to$7D stationary benchmark (`kCELL`, `gpCELL`, classical baselines, PICP & Spearman $\rho$) | `notebooks/final_experiments/online_stationary_modeling/online_stationary_modeling.ipynb`, `notebooks/final_experiments/online_stationary_modeling_gp_cell/online_stationary_modeling.ipynb` |
+| **Sec. 3.4.1, Tables 3–4 (E3)** | Sequential batch-1 MSE MLP & 5$\times$ MLP Ensemble on SARCOS | `notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py`, `results_E3_deep_ensemble.json` |
+| **Sec. 3.4.1, Table 5 (E1)** | Per-rule ablation of `kCELL` on SARCOS (`float64`) | `notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py`, `results_E1_kcell_ablation.json` |
+| **Sec. 3.4.2, Fig. 5, Fig. C.2** | Non-stationary MuJoCo gravity shifts: Hopper (23,614 steps total) & Inverted Pendulum (10,000 steps/regime) | `notebooks/final_experiments/online_nonstationary_modeling/multidynamics_training_comparison_hopper.ipynb`, `multidynamics_training_comparison_invertedpendulum.ipynb` |
+| **Sec. 4.1–4.2, App. A** | Quasi-LPV OSQP sequential QP, CEM/MPPI, introspective costs | `mpcell/controllers/sqp_controller.py`, `mpcell/controllers/cem_controller.py`, `mpcell/wrappers/batch_prediction_wrapper.py` |
+| **Sec. 4.3.1, Fig. A.2** | Indicative GPU brute-force vs. Python R-Tree micro-benchmark | `notebooks/final_experiments/gpu_vs_trees/benchmark_gpu_rtree.ipynb`, `benchmark_gpu_rtree_uniform.ipynb` |
+| **Sec. 4.3.2, Table 6, Fig. 6, Fig. D.1** | Online Exploration MPC (CEM) on Pendulum (5,000 steps, 5 seeds) | `notebooks/final_experiments/exploration/state_coverage_pendulum_with_predictive_comparison.ipynb` |
+| **Sec. 4.3.3, Fig. 7, Fig. D.2** | Conservative single-shot 20-step SQP-OSQP on frozen 533-agent Pendulum model ($\ell_2$ trajectory error plots) | `notebooks/final_experiments/exploitation/train_model_state_spatialized.ipynb`, `conservative_control_exhaustive.ipynb`, `model_state_spatialized.th` |
+| **Sec. 4.3.3, Table 7 (E2)** | Initial-state sensor-noise robustness ($\sigma \in \{0, 0.02, 0.05, 0.10\}$, per-coordinate $\ell_1$ MAE, 36,000 rollouts) | `notebooks/final_experiments/eaai_experiments/exp_E2_conservative_mpc_noise.py`, `results_E2_mpc_noise.json` |
+| **App. B (Table B.1)** | Exact hyperparameters & code-level implementation notes | Extracted directly from the notebooks and `E1`–`E3` scripts above |
 
 ---
 
@@ -30,7 +49,7 @@ The **Context Ensemble Local Learning (CELL)** framework is an architecturally d
 ```text
 CELL_mcp_gp/
 ├── cell/                          # kCELL core (LinearAgent, RLS, Welford, OnlineTrainer, PCA)
-├── mpcell/                        # Real-time MPC integration (SQP-OSQP, CEM, MPPI, introspection wrappers)
+├── mpcell/                        # MPC integration (quasi-LPV SQP-OSQP, CEM, MPPI, introspection wrappers)
 ├── sgp_cell/                      # gpCELL core (local SMT/GPX, GPyTorch & sklearn GP experts, AIC)
 ├── notebooks/
 │   └── final_experiments/
@@ -77,7 +96,7 @@ Evaluates PyTorch `Sequential MLP (2×128, batch-1 MSE)` and `Sequential 5× MLP
 python notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py
 ```
 
-| Model | Signed-Mean Preq. Err. (Exact Preq. MAE) | Test MAE | Test RMSE | Mean $\pm 2\sigma$ Marginal PICP | Pooled Spearman $\rho$ |
+| Model | Signed-Mean Preq. Err. (Exact Preq. MAE) | Test MAE | Test RMSE | Mean $\pm 2\sigma$ Marginal PICP | Per-Sample Mean Spearman $\rho$ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Sequential MLP (2×128, batch-1 MSE) | 1.26 (2.48) | 4.04 | 5.44 | — | — |
 | Sequential 5× MLP Ensemble (batch-1 MSE) | 0.98 (1.95) | 3.93 | 5.45 | 0.583 | +0.58 |
@@ -120,10 +139,10 @@ python notebooks/final_experiments/eaai_experiments/exp_E2_conservative_mpc_nois
 ## Reproducing the Core Benchmark Notebooks
 
 - **Stationary SARCOS (`kCELL` & `gpCELL`)**: run `notebooks/final_experiments/online_stationary_modeling/online_stationary_modeling.ipynb` and `notebooks/final_experiments/online_stationary_modeling_gp_cell/online_stationary_modeling.ipynb`.
-- **Non-stationary MuJoCo (`Hopper` & `InvertedPendulum`)**: run the dataset generators in `notebooks/final_experiments/online_nonstationary_modeling/datasets/` (`generate_variable_datasets_hopper.py`, `generate_variable_datasets_invertedpendulum.py` — pre-trained SAC policies are included), then run the corresponding `multidynamics_training_comparison_*.ipynb` notebooks.
-- **GPU vs. R-Trees Scalability**: run the notebooks in `notebooks/final_experiments/gpu_vs_trees/`.
-- **Active Exploration MPC (CEM)**: run `notebooks/final_experiments/exploration/state_coverage_pendulum_with_predictive_comparison.ipynb`.
-- **Conservative Exploitation MPC (SQP-OSQP)**: `notebooks/final_experiments/exploitation/model_state_spatialized.th` is included (or regenerate it via `train_model_state_spatialized.ipynb`), then run `conservative_control_exhaustive.ipynb`.
+- **Non-stationary MuJoCo (`Hopper` & `InvertedPendulum`)**: run the dataset generators in `notebooks/final_experiments/online_nonstationary_modeling/datasets/` (`generate_variable_datasets_hopper.py`, `generate_variable_datasets_invertedpendulum.py` — pre-trained SAC policies trained for 50k/30k steps are included, producing 23,614 open-loop stream steps on Hopper and 10,000 steps/regime on Inverted Pendulum), then run the corresponding `multidynamics_training_comparison_*.ipynb` notebooks.
+- **GPU vs. R-Trees Scalability**: run the notebooks in `notebooks/final_experiments/gpu_vs_trees/` (indicative Euclidean $\ell_2$ single-query micro-benchmark; uniform run stops at $N \approx 14{,}500$).
+- **Active Exploration MPC (CEM)**: run `notebooks/final_experiments/exploration/state_coverage_pendulum_with_predictive_comparison.ipynb` *(note: `retrieve_state` evaluates `state[0] % 2*np.pi`, affecting histogram binning, while held-out Test MAE `0.034–0.036` is evaluated directly on 27,000 true states)*.
+- **Conservative Exploitation MPC (SQP-OSQP)**: `notebooks/final_experiments/exploitation/model_state_spatialized.th` is included (or regenerate it via `train_model_state_spatialized.ipynb`), then run `conservative_control_exhaustive.ipynb` *(plots $\ell_2$ state error; `exp_E2_conservative_mpc_noise.py` reports per-coordinate $\ell_1$ MAE in Table 7)*.
 
 ---
 
@@ -133,7 +152,7 @@ If you use this code or experimental benchmarks in your research, please cite:
 
 ```bibtex
 @article{blancovolle2026cell,
-  title   = {Kernelized Context Ensemble Local Learning: Decentralized Local Expert Agents for Adaptive Control and Uncertainty-Aware Online Modeling},
+  title   = {Kernelized Context Ensemble Local Learning: Decentralized Local Expert Agents for Predictive Control and Uncertainty-Aware Online Modeling},
   author  = {Blanco-Volle, Cl{\'e}ment and Saves, Paul and Verstaevel, Nicolas and Combettes, St{\'e}phanie and Povlovitsch Seixas, Michel},
   journal = {Engineering Applications of Artificial Intelligence (submitted)},
   year    = {2026},

@@ -11,7 +11,7 @@ Official companion code and reproducibility archive for the manuscript:
 > *IRIT (UMR 5505 CNRS, Université de Toulouse / Université Toulouse Capitole) · AUMOVIO · UMMISCO (IRD, Sorbonne Université)*  
 > *Submitted to Engineering Applications of Artificial Intelligence (Elsevier).*
 
-This archive consolidates the core PyTorch/SMT implementations from Clément Blanco-Volle's doctoral dissertation (*Adaptive control through socially emergent learning of an ensemble of local expert agents*, Université de Toulouse, 2026, NNT: `2026UTLSS077`, [`tel-05882018`](https://theses.hal.science/tel-05882018/)) together with the full reproducible benchmark suites and the supplementary ablation, neural-baseline, and noisy-sensor MPC evaluation scripts (`E1`, `E2`, `E3`).
+This archive consolidates the core PyTorch/SMT implementations from Clément Blanco-Volle's doctoral dissertation (*Adaptive control through socially emergent learning of an ensemble of local expert agents*, Université de Toulouse, 2026, NNT: `2026UTLSS077`, [`tel-05882018`](https://theses.hal.science/tel-05882018/)) together with the full reproducible benchmark suites and the supplementary ablation, neural-baseline, noisy-sensor MPC, and Pendulum exploration scripts (`E1`, `E2`, `E3`, `E4`).
 
 ---
 
@@ -30,17 +30,17 @@ The **Context Ensemble Local Learning (CELL)** framework is a parametrically dec
 | Manuscript Element | Description | Code / Notebook / Verified Data |
 | :--- | :--- | :--- |
 | **Sec. 3.2, Alg. 1, Table 2** | `kCELL` formalism, RLS, Welford, LOO social rules | `cell/trainers/online_trainer.py`, `cell/agents/linear_agent.py`, `cell/common/rls.py`, `cell/common/welford.py` |
-| **Sec. 3.3, Table 2** | `gpCELL` local GPs (SMT GPX), `inv_influence`, WTA | `sgp_cell/trainers/online_trainer.py`, `sgp_cell/agents/multioutput_smt_agent.py` |
+| **Sec. 3.3, Alg. 2, Table 2** | `gpCELL` local GPs (SMT GPX), `inv_influence`, WTA | `sgp_cell/trainers/online_trainer.py`, `sgp_cell/agents/multioutput_smt_agent.py` |
 | **Sec. 3.4.1, Tables 3–4, Fig. 4, Fig. C.1** | SARCOS 21D → 7D stationary benchmark (`kCELL`, `gpCELL`, classical baselines, PICP & Spearman $\rho$) | `notebooks/final_experiments/online_stationary_modeling/online_stationary_modeling.ipynb`, `notebooks/final_experiments/online_stationary_modeling_gp_cell/online_stationary_modeling.ipynb` |
 | **Sec. 3.4.1, Tables 3–4 (E3)** | Sequential batch-1 MSE MLP & 5× MLP Ensemble on SARCOS | `notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py`, `results_E3_deep_ensemble.json` |
 | **Sec. 3.4.1, Table 5 (E1)** | Per-rule ablation of `kCELL` on SARCOS (`float64`) | `notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py`, `results_E1_kcell_ablation.json` |
 | **Sec. 3.4.2, Fig. 5, Fig. C.2** | Non-stationary MuJoCo gravity shifts: Hopper (23,614 steps total) & Inverted Pendulum (10,000 steps/regime) | `notebooks/final_experiments/online_nonstationary_modeling/multidynamics_training_comparison_hopper.ipynb`, `multidynamics_training_comparison_invertedpendulum.ipynb` |
 | **Sec. 4.1–4.2, App. A** | Quasi-LPV OSQP sequential QP, CEM/MPPI, introspective costs | `mpcell/controllers/sqp_controller.py`, `mpcell/controllers/cem_controller.py`, `mpcell/wrappers/batch_prediction_wrapper.py` |
 | **Sec. 4.3.1, Fig. A.2** | Indicative GPU brute-force vs. Python R-Tree micro-benchmark | `notebooks/final_experiments/gpu_vs_trees/benchmark_gpu_rtree.ipynb`, `benchmark_gpu_rtree_uniform.ipynb` |
-| **Sec. 4.3.2, Table 6, Fig. 6, Fig. D.1** | Online Exploration MPC (CEM) on Pendulum (5,000 steps, 5 seeds) | `notebooks/final_experiments/exploration/state_coverage_pendulum_with_predictive_comparison.ipynb` |
+| **Sec. 4.3.2, Table 6, Fig. 6, Fig. D.1 (E4)** | Online Exploration MPC (CEM) on Pendulum (5,000 steps, 5 seeds, exact $\theta \bmod 2\pi$ coverage) | `notebooks/final_experiments/exploration/state_coverage_pendulum_with_predictive_comparison.ipynb`, `notebooks/final_experiments/eaai_experiments/exp_E4_pendulum_exploration_fixed.py`, `results_E4_pendulum_exploration.json` |
 | **Sec. 4.3.3, Fig. 7, Fig. D.2** | Conservative single-shot 20-step SQP-OSQP on frozen 533-agent Pendulum model ($\ell_2$ trajectory error plots) | `notebooks/final_experiments/exploitation/train_model_state_spatialized.ipynb`, `conservative_control_exhaustive.ipynb`, `model_state_spatialized.th` |
 | **Sec. 4.3.3, Table 7 (E2)** | Initial-state sensor-noise robustness ($\sigma \in \{0, 0.02, 0.05, 0.10\}$, per-coordinate $\ell_1$ MAE, 36,000 rollouts) | `notebooks/final_experiments/eaai_experiments/exp_E2_conservative_mpc_noise.py`, `results_E2_mpc_noise.json` |
-| **App. B (Table B.1)** | Exact hyperparameters & code-level implementation notes | Extracted directly from the notebooks and `E1`–`E3` scripts above |
+| **App. B (Table B.1)** | Exact hyperparameters & code-level implementation notes | Extracted directly from the notebooks and `E1`–`E4` scripts above |
 
 ---
 
@@ -54,7 +54,7 @@ CELL_mpc_gp/
 ├── notebooks/
 │   └── final_experiments/
 │       ├── custom_regressor_chain.py
-│       ├── eaai_experiments/      # Verified EAAI scripts & JSON results (E1 ablation, E2 MPC noise, E3 Deep Ensemble)
+│       ├── eaai_experiments/      # Verified EAAI scripts & JSON results (E1 ablation, E2 MPC noise, E3 MLP, E4 exploration)
 │       ├── online_stationary_modeling/          # SARCOS 21D->7D stationary kCELL & baselines + datasets
 │       ├── online_stationary_modeling_gp_cell/  # SARCOS 21D->7D gpCELL + PICP calibration + datasets
 │       ├── online_nonstationary_modeling/       # MuJoCo Hopper (14D) & Inverted Pendulum (5D) gravity/mass shifts
@@ -81,13 +81,13 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-> **Note on the optional LWPR baseline:** The third-party C/Python **LWPR** package (Klanke & Vijayakumar, LGPL) is not redistributed in this BSD-3-Clause repository. All `kCELL`, `gpCELL`, `mpCELL`, `Online MLP`, `Online Deep Ensemble`, `River` (`AHT`, `Mondrian Forest`), and `E1`–`E3` scripts run out of the box without LWPR. To re-execute the LWPR comparison cells in the SARCOS notebooks, install LWPR from [`lhlmgr/lwpr`](https://github.com/lhlmgr/lwpr).
+> **Note on the optional LWPR baseline:** The third-party C/Python **LWPR** package (Klanke & Vijayakumar, LGPL) is not redistributed in this BSD-3-Clause repository. All `kCELL`, `gpCELL`, `mpCELL`, `Online MLP`, `Online Deep Ensemble`, `River` (`AHT`, `Mondrian Forest`), and `E1`–`E4` scripts run out of the box without LWPR. To re-execute the LWPR comparison cells in the SARCOS notebooks, install LWPR from [`lhlmgr/lwpr`](https://github.com/lhlmgr/lwpr).
 
 ---
 
-## Reproducing the EAAI Supplementary Experiments (`E1`, `E2`, `E3`)
+## Reproducing the EAAI Benchmark Scripts (`E1`, `E2`, `E3`, `E4`)
 
-All three standalone scripts in `notebooks/final_experiments/eaai_experiments/` use relative paths and write verified JSON summaries directly alongside the scripts.
+All four standalone scripts in `notebooks/final_experiments/eaai_experiments/` use relative paths and write verified JSON summaries directly alongside the scripts.
 
 ### 1. `E3` — Sequential Batch-1 MSE MLP & 5× MLP Ensemble on SARCOS (Tables 3 & 4)
 Evaluates PyTorch `Sequential MLP (2×128, batch-1 MSE)` and `Sequential 5× MLP Ensemble (batch-1 MSE, epistemic disagreement only, without replay or Gaussian NLL heads)` with online Welford input/output standardization on the exact 44,484-step single-pass SARCOS stream and 4,449-sample test set:
@@ -134,6 +134,20 @@ python notebooks/final_experiments/eaai_experiments/exp_E2_conservative_mpc_nois
 | `0.05` | 0.4372 (103.86) | 0.2771 **−36.6%** (114.93) | 0.2488 **−43.1%** (118.17) |
 | `0.10` | 0.6287 (106.87) | 0.4917 **−21.8%** (114.91) | 0.4555 **−27.5%** (117.80) |
 
+### 4. `E4` — Online Exploration MPC (CEM) on Pendulum (Table 6, Fig. 6, Fig. D.1)
+Reproduces all 4 exploration strategies × 5 seeds (`42..46`, 5,000 steps each) with exact angle wrapping `state[0] % (2*np.pi)` and phase-space heatmap orientation (`X = dtheta` in `[-8, 8]`, `Y = theta` in `[0, 2*pi]`), regenerating all 5 PDFs in `notebooks/final_experiments/exploration/figures/`:
+
+```bash
+python notebooks/final_experiments/eaai_experiments/exp_E4_pendulum_exploration_fixed.py
+```
+
+| Strategy | Coverage (%) | Held-out Test MAE (27k states) | Final Agents |
+| :--- | :---: | :---: | :---: |
+| Full Exploitation | 6.8 ± 4.1 | 0.172 ± 0.089 | 106 ± 44 |
+| Random Uniform | 37.4 ± 15.2 | 0.077 ± 0.030 | 210 ± 37 |
+| **Distance (ours)** | **62.2 ± 9.3** | **0.035 ± 0.012** | 343 ± 53 |
+| **Disagreement (ours)** | **69.6 ± 9.6** | **0.026 ± 0.008** | 372 ± 40 |
+
 ---
 
 ## Reproducing the Core Benchmark Notebooks
@@ -141,7 +155,7 @@ python notebooks/final_experiments/eaai_experiments/exp_E2_conservative_mpc_nois
 - **Stationary SARCOS (`kCELL` & `gpCELL`)**: run `notebooks/final_experiments/online_stationary_modeling/online_stationary_modeling.ipynb` and `notebooks/final_experiments/online_stationary_modeling_gp_cell/online_stationary_modeling.ipynb`.
 - **Non-stationary MuJoCo (`Hopper` & `InvertedPendulum`)**: run the dataset generators in `notebooks/final_experiments/online_nonstationary_modeling/datasets/` (`generate_variable_datasets_hopper.py`, `generate_variable_datasets_invertedpendulum.py` — pre-trained SAC policies trained for 50k/30k steps are included, producing 23,614 open-loop stream steps on Hopper and 10,000 steps/regime on Inverted Pendulum), then run the corresponding `multidynamics_training_comparison_*.ipynb` notebooks.
 - **GPU vs. R-Trees Scalability**: run the notebooks in `notebooks/final_experiments/gpu_vs_trees/` (indicative Euclidean $\ell_2$ single-query micro-benchmark; uniform run stops at $N \approx 14{,}500$).
-- **Active Exploration MPC (CEM)**: run `notebooks/final_experiments/exploration/state_coverage_pendulum_with_predictive_comparison.ipynb` *(note: `retrieve_state` evaluates `state[0] % 2*np.pi`, affecting histogram binning, while held-out Test MAE `0.034–0.036` is evaluated directly on 27,000 true states)*.
+- **Active Exploration MPC (CEM)**: run `notebooks/final_experiments/exploration/state_coverage_pendulum_with_predictive_comparison.ipynb` (or the parallel standalone script `exp_E4_pendulum_exploration_fixed.py` above).
 - **Conservative Exploitation MPC (SQP-OSQP)**: `notebooks/final_experiments/exploitation/model_state_spatialized.th` is included (or regenerate it via `train_model_state_spatialized.ipynb`), then run `conservative_control_exhaustive.ipynb` *(plots ℓ₂ state error; `exp_E2_conservative_mpc_noise.py` reports per-coordinate ℓ₁ MAE in Table 7)*.
 
 ---

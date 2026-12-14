@@ -1,0 +1,237 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "n_steps": 5000,
+  "strategies": {
+    "Disagreement Exploration": {
+      "coverage_fixed_pct_mean": 69.62222222222223,
+      "coverage_fixed_pct_std": 9.647004268581242,
+      "coverage_legacy_pct_mean": 82.44444444444446,
+      "coverage_legacy_pct_std": 6.65220654007765,
+      "test_mae_mean": 0.025811348855495454,
+      "test_mae_std": 0.007688603858501722,
+      "test_rmse_mean": 0.07210188880562782,
+      "test_rmse_std": 0.017029256078699807,
+      "test_median_ae_mean": 0.005349641432985663,
+      "final_agents_mean": 371.6,
+      "final_agents_std": 39.711962933101155,
+      "throughput_it_s_mean": 1.4408549039185075,
+      "per_seed": {
+        "42": {
+          "cov_fixed_pct": 77.33333333333333,
+          "cov_legacy_pct": 87.77777777777777,
+          "test_mae": 0.021485991775989532,
+          "test_rmse": 0.0661357119679451,
+          "final_agents": 398,
+          "elapsed_s": 3426.077406199998
+        },
+        "43": {
+          "cov_fixed_pct": 75.88888888888889,
+          "cov_legacy_pct": 85.44444444444444,
+          "test_mae": 0.020551929250359535,
+          "test_rmse": 0.05975678563117981,
+          "final_agents": 364,
+          "elapsed_s": 3454.4984673
+        },
+        "44": {
+          "cov_fixed_pct": 57.111111111111114,
+          "cov_legacy_pct": 74.0,
+          "test_mae": 0.036399733275175095,
+          "test_rmse": 0.09188759326934814,
+          "final_agents": 323,
+          "elapsed_s": 3399.015587300004
+        },
+        "45": {
+          "cov_fixed_pct": 58.666666666666664,
+          "cov_legacy_pct": 75.0,
+          "test_mae": 0.03357348591089249,
+          "test_rmse": 0.09221437573432922,
+          "final_agents": 340,
+          "elapsed_s": 3467.5633286000084
+        },
+        "46": {
+          "cov_fixed_pct": 79.11111111111111,
+          "cov_legacy_pct": 90.0,
+          "test_mae": 0.017045604065060616,
+          "test_rmse": 0.05051497742533684,
+          "final_agents": 433,
+          "elapsed_s": 3611.3009300999984
+        }
+      }
+    },
+    "Distance Exploration": {
+      "coverage_fixed_pct_mean": 62.2,
+      "coverage_fixed_pct_std": 9.251599794923692,
+      "coverage_legacy_pct_mean": 75.02222222222221,
+      "coverage_legacy_pct_std": 9.800327532949417,
+      "test_mae_mean": 0.03470339886844158,
+      "test_mae_std": 0.012335345871103211,
+      "test_rmse_mean": 0.08301296904683113,
+      "test_rmse_std": 0.018377233416513206,
+      "test_median_ae_mean": 0.008241612184792756,
+      "final_agents_mean": 342.8,
+      "final_agents_std": 52.82196512815479,
+      "throughput_it_s_mean": 0.9382360446071971,
+      "per_seed": {
+        "42": {
+          "cov_fixed_pct": 77.77777777777779,
+          "cov_legacy_pct": 90.11111111111111,
+          "test_mae": 0.021705569699406624,
+          "test_rmse": 0.06099710986018181,
+          "final_agents": 420,
+          "elapsed_s": 5617.4138255
+        },
+        "43": {
+          "cov_fixed_pct": 59.55555555555555,
+          "cov_legacy_pct": 72.0,
+          "test_mae": 0.04217343032360077,
+          "test_rmse": 0.09849899262189865,
+          "final_agents": 357,
+          "elapsed_s": 5318.4167967999965
+        },
+        "44": {
+          "cov_fixed_pct": 60.0,
+          "cov_legacy_pct": 70.0,
+          "test_mae": 0.024907534942030907,
+          "test_rmse": 0.06559358537197113,
+          "final_agents": 304,
+          "elapsed_s": 5344.201480500007
+        },
+        "45": {
+          "cov_fixed_pct": 49.22222222222222,
+          "cov_legacy_pct": 61.66666666666667,
+          "test_mae": 0.05506744608283043,
+          "test_rmse": 0.10866019874811172,
+          "final_agents": 267,
+          "elapsed_s": 5069.639561599994
+        },
+        "46": {
+          "cov_fixed_pct": 64.44444444444444,
+          "cov_legacy_pct": 81.33333333333333,
+          "test_mae": 0.02966301329433918,
+          "test_rmse": 0.08131495863199234,
+          "final_agents": 366,
+          "elapsed_s": 5324.220354999998
+        }
+      }
+    },
+    "Uniform Exploration": {
+      "coverage_fixed_pct_mean": 37.37777777777778,
+      "coverage_fixed_pct_std": 15.213314506431693,
+      "coverage_legacy_pct_mean": 62.4,
+      "coverage_legacy_pct_std": 11.160468152488766,
+      "test_mae_mean": 0.07692486122250557,
+      "test_mae_std": 0.03023646083828061,
+      "test_rmse_mean": 0.14696594923734665,
+      "test_rmse_std": 0.03765537878680931,
+      "test_median_ae_mean": 0.0304260672070086,
+      "final_agents_mean": 210.0,
+      "final_agents_std": 37.27733896082176,
+      "throughput_it_s_mean": 89.42410062423045,
+      "per_seed": {
+        "42": {
+          "cov_fixed_pct": 61.88888888888889,
+          "cov_legacy_pct": 81.44444444444444,
+          "test_mae": 0.034709129482507706,
+          "test_rmse": 0.09143024682998657,
+          "final_agents": 271,
+          "elapsed_s": 62.6081748999859
+        },
+        "43": {
+          "cov_fixed_pct": 25.444444444444443,
+          "cov_legacy_pct": 57.333333333333336,
+          "test_mae": 0.09852182120084763,
+          "test_rmse": 0.1738537698984146,
+          "final_agents": 181,
+          "elapsed_s": 52.80177839999669
+        },
+        "44": {
+          "cov_fixed_pct": 47.66666666666667,
+          "cov_legacy_pct": 68.22222222222221,
+          "test_mae": 0.04849621653556824,
+          "test_rmse": 0.11397639662027359,
+          "final_agents": 234,
+          "elapsed_s": 57.013472899998305
+        },
+        "45": {
+          "cov_fixed_pct": 30.777777777777775,
+          "cov_legacy_pct": 54.0,
+          "test_mae": 0.08896640688180923,
+          "test_rmse": 0.16564853489398956,
+          "final_agents": 193,
+          "elapsed_s": 55.87019169999985
+        },
+        "46": {
+          "cov_fixed_pct": 21.11111111111111,
+          "cov_legacy_pct": 51.0,
+          "test_mae": 0.11393073201179504,
+          "test_rmse": 0.1899207979440689,
+          "final_agents": 171,
+          "elapsed_s": 52.4256189000007
+        }
+      }
+    },
+    "Full Exploitation": {
+      "coverage_fixed_pct_mean": 6.844444444444446,
+      "coverage_fixed_pct_std": 4.102754269096871,
+      "coverage_legacy_pct_mean": 18.31111111111111,
+      "coverage_legacy_pct_std": 10.6131527995068,
+      "test_mae_mean": 0.1719195768237114,
+      "test_mae_std": 0.0888091790868869,
+      "test_rmse_mean": 0.24827902615070344,
+      "test_rmse_std": 0.11199202267049987,
+      "test_median_ae_mean": 0.1279752165079117,
+      "final_agents_mean": 105.8,
+      "final_agents_std": 44.40450427603038,
+      "throughput_it_s_mean": 2.5820233532923575,
+      "per_seed": {
+        "42": {
+          "cov_fixed_pct": 1.1111111111111112,
+          "cov_legacy_pct": 2.888888888888889,
+          "test_mae": 0.3485737144947052,
+          "test_rmse": 0.47180891036987305,
+          "final_agents": 33,
+          "elapsed_s": 1768.3412442000117
+        },
+        "43": {
+          "cov_fixed_pct": 6.555555555555556,
+          "cov_legacy_pct": 17.555555555555554,
+          "test_mae": 0.1418684870004654,
+          "test_rmse": 0.20358991622924805,
+          "final_agents": 89,
+          "elapsed_s": 2075.9619308999972
+        },
+        "44": {
+          "cov_fixed_pct": 8.222222222222223,
+          "cov_legacy_pct": 22.333333333333332,
+          "test_mae": 0.12502694129943848,
+          "test_rmse": 0.19004730880260468,
+          "final_agents": 128,
+          "elapsed_s": 2385.9136465000047
+        },
+        "45": {
+          "cov_fixed_pct": 13.555555555555557,
+          "cov_legacy_pct": 35.22222222222222,
+          "test_mae": 0.11324403434991837,
+          "test_rmse": 0.18148855865001678,
+          "final_agents": 167,
+          "elapsed_s": 2008.0514987999923
+        },
+        "46": {
+          "cov_fixed_pct": 4.777777777777778,
+          "cov_legacy_pct": 13.555555555555557,
+          "test_mae": 0.13088470697402954,
+          "test_rmse": 0.1944604367017746,
+          "final_agents": 112,
+          "elapsed_s": 1618.9209341000096
+        }
+      }
+    }
+  },
+  "total_wall_s": 9727.414949600003
+}

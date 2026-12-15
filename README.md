@@ -20,7 +20,7 @@ This archive consolidates the core PyTorch/SMT implementations from Clément Bla
 The **Context Ensemble Local Learning (CELL)** framework is a parametrically decentralized Adaptive Multi-Agent System (AMAS) for continuous online modeling, predictive control, and uncertainty quantification:
 
 - **`cell/` (`kCELL`)**: Gaussian RBF Mahalanobis spatialization, incremental Welford shape updates, forgetting-factor Recursive Least Squares (RLS), and Leave-One-Out (LOO) social feedback rules (*Incompetence*, *Specialization*, *Inaccuracy*, *Uselessness*).
-- **`mpcell/` (`mpCELL` / MPC integration)**: Frozen-weight local affine linearizations for CasADi/OSQP quasi-LPV sequential quadratic programming (QP), Cross-Entropy Method (CEM) and MPPI controllers, and intrinsic introspection costs ($p_{\text{dist}}$, $p_{\text{disagree}}$, and convex quadratic $q_{\text{dist}}$) for online exploration and single-shot conservative trajectory optimization.
+- **`mpcell/` (`mpCELL` / MPC integration)**: Batched dense tensor-algebra inference (`LinearBatchPredictorWrapper`), frozen-weight local affine linearizations for CasADi/OSQP quasi-LPV sequential quadratic programming (QP), Cross-Entropy Method (CEM) and MPPI controllers, and intrinsic introspection costs ($p_{\text{dist}}$, $p_{\text{disagree}}$, and convex quadratic $q_{\text{dist}}$) for online exploration and single-shot conservative trajectory optimization.
 - **`sgp_cell/` (`gpCELL`)**: Model-agnostic extension embedding heterogeneous local Gaussian Processes (Ordinary Kriging via SMT GPX/KRG, GPyTorch/BoTorch, or scikit-learn) regulated by an AIC-inspired penalized marginal-likelihood heuristic, minimum-precision swapping (`inv_influence`), and Winner-Take-All (WTA) minimum-variance inference.
 
 ---
@@ -35,7 +35,7 @@ The **Context Ensemble Local Learning (CELL)** framework is a parametrically dec
 | **Sec. 3.4.1, Tables 3–4 (E3)** | Sequential batch-1 MSE MLP & 5× MLP Ensemble on SARCOS | `notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py`, `results_E3_deep_ensemble.json` |
 | **Sec. 3.4.1, Table 5 (E1)** | Per-rule ablation of `kCELL` on SARCOS (`float64`) | `notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py`, `results_E1_kcell_ablation.json` |
 | **Sec. 3.4.2, Fig. 5, Fig. C.2** | Non-stationary MuJoCo gravity shifts: Hopper (23,614 steps total) & Inverted Pendulum (10,000 steps/regime) | `notebooks/final_experiments/online_nonstationary_modeling/multidynamics_training_comparison_hopper.ipynb`, `multidynamics_training_comparison_invertedpendulum.ipynb` |
-| **Sec. 4.1–4.2, App. A** | Quasi-LPV OSQP sequential QP, CEM/MPPI, introspective costs | `mpcell/controllers/sqp_controller.py`, `mpcell/controllers/cem_controller.py`, `mpcell/wrappers/batch_prediction_wrapper.py` |
+| **Sec. 4.1–4.2, App. A** | Dense tensor-algebra inference, quasi-LPV OSQP sequential QP, CEM/MPPI, introspective costs | `mpcell/controllers/sqp_controller.py`, `mpcell/controllers/cem_controller.py`, `mpcell/wrappers/batch_prediction_wrapper.py` |
 | **Sec. 4.3.1, Fig. A.2** | Indicative GPU brute-force vs. Python R-Tree micro-benchmark | `notebooks/final_experiments/gpu_vs_trees/benchmark_gpu_rtree.ipynb`, `benchmark_gpu_rtree_uniform.ipynb` |
 | **Sec. 4.3.2, Table 6, Fig. 6, Fig. D.1 (E4)** | Online Exploration MPC (CEM) on Pendulum (5,000 steps, 5 seeds, exact $\theta \bmod 2\pi$ coverage) | `notebooks/final_experiments/exploration/state_coverage_pendulum_with_predictive_comparison.ipynb`, `notebooks/final_experiments/eaai_experiments/exp_E4_pendulum_exploration_fixed.py`, `results_E4_pendulum_exploration.json` |
 | **Sec. 4.3.3, Fig. 7, Fig. D.2** | Conservative single-shot 20-step SQP-OSQP on frozen 533-agent Pendulum model ($\ell_2$ trajectory error plots) | `notebooks/final_experiments/exploitation/train_model_state_spatialized.ipynb`, `conservative_control_exhaustive.ipynb`, `model_state_spatialized.th` |
@@ -135,18 +135,18 @@ python notebooks/final_experiments/eaai_experiments/exp_E2_conservative_mpc_nois
 | `0.10` | 0.6287 (106.87) | 0.4917 **−21.8%** (114.91) | 0.4555 **−27.5%** (117.80) |
 
 ### 4. `E4` — Online Exploration MPC (CEM) on Pendulum (Table 6, Fig. 6, Fig. D.1)
-Reproduces all 4 exploration strategies × 5 seeds (`42..46`, 5,000 steps each) with exact angle wrapping `state[0] % (2*np.pi)` and phase-space heatmap orientation (`X = dtheta` in `[-8, 8]`, `Y = theta` in `[0, 2*pi]`), regenerating all 5 PDFs in `notebooks/final_experiments/exploration/figures/`:
+Reproduces all 4 exploration strategies × 5 seeds (`42..46`, 5,000 steps each) with exact angle wrapping $\tilde{\theta}_t = \theta_t \bmod 2\pi \in [0, 2\pi)$ (`state[0] % (2*np.pi)`) binned onto $30 \times 30$ uniform histogram edges over $[0, 2\pi) \times [-8, 8]$ and corrected heatmap orientation (`X = dtheta` in `[-8, 8]`, `Y = theta` in `[0, 2*pi]`), regenerating all 5 PDFs in `notebooks/final_experiments/exploration/figures/`:
 
 ```bash
 python notebooks/final_experiments/eaai_experiments/exp_E4_pendulum_exploration_fixed.py
 ```
 
-| Strategy | Coverage (%) | Held-out Test MAE (27k states) | Final Agents |
-| :--- | :---: | :---: | :---: |
-| Full Exploitation | 6.8 ± 4.1 | 0.172 ± 0.089 | 106 ± 44 |
-| Random Uniform | 37.4 ± 15.2 | 0.077 ± 0.030 | 210 ± 37 |
-| **Distance (ours)** | **62.2 ± 9.3** | **0.035 ± 0.012** | 343 ± 53 |
-| **Disagreement (ours)** | **69.6 ± 9.6** | **0.026 ± 0.008** | 372 ± 40 |
+| Strategy | Coverage (%) | Per-Seed Coverage (Seeds 42–46) | Held-out Test MAE (27k states) | Final Agents |
+| :--- | :---: | :---: | :---: | :---: |
+| Full Exploitation | 6.8 ± 4.1 | `1.1, 6.6, 8.2, 13.6, 4.8` | 0.172 ± 0.089 | 106 ± 44 |
+| Random Uniform | 37.4 ± 15.2 | `61.9, 25.4, 47.7, 30.8, 21.1` | 0.077 ± 0.030 | 210 ± 37 |
+| **Distance (ours)** | **62.2 ± 9.3** | `77.8, 59.6, 60.0, 49.2, 64.4` *(5/5 wins vs. Uniform: +12.3 to +43.3 pts)* | **0.035 ± 0.012** | 343 ± 53 |
+| **Disagreement (ours)** | **69.6 ± 9.6** | `77.3, 75.9, 57.1, 58.7, 79.1` *(5/5 wins vs. Uniform: +9.4 to +58.0 pts)* | **0.026 ± 0.008** | 372 ± 40 |
 
 ---
 

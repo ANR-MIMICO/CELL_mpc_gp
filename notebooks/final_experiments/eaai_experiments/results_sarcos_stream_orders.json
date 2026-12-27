@@ -1,0 +1,169 @@
+{
+ "_about": "SARCOS duplicate-free split, other training orders (40 contiguous blocks permuted, or full shuffle; see stream_order in sarcos_data.py). Test MAE/RMSE and prequential MAE after 40,035 samples. kCELL runs used cached inverse covariances. Mondrian Forest and gpCELL were not rerun.",
+ "blocks": {
+  "kcell": {
+   "1": {
+    "test_mae": 1.3009,
+    "test_rmse": 2.4348,
+    "preq_mae": 3.3005,
+    "agents": 1065
+   },
+   "2": {
+    "test_mae": 1.3012,
+    "test_rmse": 2.5002,
+    "preq_mae": 3.3366,
+    "agents": 1076
+   },
+   "3": {
+    "test_mae": 1.2433,
+    "test_rmse": 2.3764,
+    "preq_mae": 3.2935,
+    "agents": 1100
+   }
+  },
+  "lwpr": {
+   "1": {
+    "test_mae": 2.7735,
+    "test_rmse": 3.7017,
+    "preq_mae": 2.4239
+   },
+   "2": {
+    "test_mae": 2.8971,
+    "test_rmse": 3.8724,
+    "preq_mae": 2.4418
+   },
+   "3": {
+    "test_mae": 2.6438,
+    "test_rmse": 3.5599,
+    "preq_mae": 2.3871
+   }
+  },
+  "aht": {
+   "1": {
+    "test_mae": 5.9153,
+    "test_rmse": 7.9269,
+    "preq_mae": 5.6833
+   },
+   "2": {
+    "test_mae": 5.7283,
+    "test_rmse": 7.6329,
+    "preq_mae": 5.874
+   },
+   "3": {
+    "test_mae": 6.47,
+    "test_rmse": 8.3221,
+    "preq_mae": 5.8365
+   }
+  },
+  "global_rls": {
+   "1": {
+    "test_mae": 1.8994,
+    "test_rmse": 2.6304,
+    "preq_mae": 1.893
+   },
+   "2": {
+    "test_mae": 1.8994,
+    "test_rmse": 2.6304,
+    "preq_mae": 1.9195
+   },
+   "3": {
+    "test_mae": 1.8994,
+    "test_rmse": 2.6304,
+    "preq_mae": 1.9059
+   }
+  }
+ },
+ "shuffle": {
+  "kcell": {
+   "1": {
+    "test_mae": 8.3727,
+    "test_rmse": 11.65,
+    "preq_mae": 6.9166,
+    "agents": 1
+   },
+   "2": {
+    "test_mae": 6.594,
+    "test_rmse": 9.56,
+    "preq_mae": 7.1227,
+    "agents": 2
+   },
+   "3": {
+    "test_mae": 5.6547,
+    "test_rmse": 7.9047,
+    "preq_mae": 7.1473,
+    "agents": 2
+   }
+  },
+  "kcell_no_pruning": {
+   "1": {
+    "test_mae": 2.0378,
+    "test_rmse": 2.8394,
+    "preq_mae": 2.0312,
+    "agents": 5
+   },
+   "2": {
+    "test_mae": 1.9847,
+    "test_rmse": 2.7594,
+    "preq_mae": 2.0168,
+    "agents": 5
+   },
+   "3": {
+    "test_mae": 2.0068,
+    "test_rmse": 2.789,
+    "preq_mae": 2.0413,
+    "agents": 3
+   }
+  },
+  "lwpr": {
+   "1": {
+    "test_mae": 2.0507,
+    "test_rmse": 2.7393,
+    "preq_mae": 2.3496
+   },
+   "2": {
+    "test_mae": 2.0467,
+    "test_rmse": 2.7371,
+    "preq_mae": 2.3464
+   },
+   "3": {
+    "test_mae": 2.0098,
+    "test_rmse": 2.6938,
+    "preq_mae": 2.3755
+   }
+  },
+  "aht": {
+   "1": {
+    "test_mae": 4.3213,
+    "test_rmse": 5.7658,
+    "preq_mae": 3.5765
+   },
+   "2": {
+    "test_mae": 3.2579,
+    "test_rmse": 4.4656,
+    "preq_mae": 3.5416
+   },
+   "3": {
+    "test_mae": 3.0333,
+    "test_rmse": 4.2238,
+    "preq_mae": 3.5628
+   }
+  },
+  "global_rls": {
+   "1": {
+    "test_mae": 1.8994,
+    "test_rmse": 2.6304,
+    "preq_mae": 1.9129
+   },
+   "2": {
+    "test_mae": 1.8994,
+    "test_rmse": 2.6304,
+    "preq_mae": 1.9106
+   },
+   "3": {
+    "test_mae": 1.8994,
+    "test_rmse": 2.6304,
+    "preq_mae": 1.9111
+   }
+  }
+ }
+}

@@ -28,7 +28,7 @@ if str(CELL_ROOT) not in sys.path:
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sarcos_data import SPLITS, load_sarcos_raw
+from sarcos_data import SPLITS, load_sarcos_raw, stream_order
 from cell.agents.linear_agent import LinearAgent
 from cell.trainers.online_trainer import OnlineTrainer
 from mpcell.wrappers.batch_prediction_wrapper import LinearBatchPredictorWrapper
@@ -147,6 +147,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-steps", type=int, default=0, help="0 = full training stream")
     parser.add_argument("--split", choices=SPLITS, default="duplicate_free", help="SARCOS protocol (see sarcos_data.py)")
+    parser.add_argument("--order", choices=("file", "blocks", "shuffle"), default="file", help="Training stream order")
+    parser.add_argument("--order-seed", type=int, default=1)
     parser.add_argument("--only", type=str, default="", help="Comma-separated variant keys")
     parser.add_argument("--out", type=str, default="", help="Optional custom JSON output path")
     parser.add_argument("--threads", type=int, default=2)
@@ -156,6 +158,9 @@ def main():
     here = Path(__file__).resolve().parent
     ds_dir = here.parent / "online_stationary_modeling_gp_cell" / "datasets"
     X_train, y_train, X_test, y_test = load_sarcos(ds_dir, args.split)
+    if args.order != "file":
+        idx = torch.as_tensor(stream_order(len(X_train), args.order, args.order_seed))
+        X_train, y_train = X_train[idx], y_train[idx]
     if args.max_steps > 0:
         X_train, y_train = X_train[: args.max_steps], y_train[: args.max_steps]
 
@@ -172,6 +177,8 @@ def main():
     selected = [k.strip() for k in args.only.split(",") if k.strip()] if args.only else list(variants.keys())
     # The files without suffix hold the earlier results on the original split.
     suffix = "" if args.split == "original" else f"_{args.split}"
+    if args.order != "file":
+        suffix += f"_{args.order}{args.order_seed}"
     if args.out:
         out_path = Path(args.out)
     elif len(selected) == 1:

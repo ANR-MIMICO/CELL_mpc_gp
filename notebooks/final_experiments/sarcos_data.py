@@ -44,3 +44,21 @@ def load_sarcos_raw(dataset_dir, split="duplicate_free"):
         held_out.extend(range(start, start + 445))
         keep[start - 50 : start + 495] = False
     return train[keep], train[held_out]
+
+
+def stream_order(n, order="file", seed=1):
+    """Row order of the training stream.
+
+    ``file``: unchanged; ``blocks``: 40 contiguous blocks in random order;
+    ``shuffle``: fully random order, which removes temporal coherence.
+    """
+    if order == "file":
+        return np.arange(n)
+    rng = np.random.default_rng(seed)
+    block_order = rng.permutation(40)
+    if order == "blocks":
+        blocks = np.array_split(np.arange(n), 40)
+        return np.concatenate([blocks[i] for i in block_order])
+    if order == "shuffle":
+        return rng.permutation(n)
+    raise ValueError(f"Unknown order {order!r}")

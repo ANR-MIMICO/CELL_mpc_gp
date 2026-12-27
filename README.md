@@ -25,6 +25,31 @@ The **Context Ensemble Local Learning (CELL)** framework is a parametrically dec
 
 ---
 
+## SARCOS Data Overlap (read before using the SARCOS results)
+
+All 4,449 samples of the standard `sarcos_inv_test.mat` file also occur in `sarcos_inv.mat`. Test scores obtained by training on the original files are therefore **not errors on unseen data**. `notebooks/final_experiments/sarcos_data.py` provides three protocols:
+
+- `duplicate_free` (**default**): matching rows removed from training (40,035 train / 4,449 test). It measures accuracy on visited regions.
+- `blocks_A`, `blocks_B`, `blocks_C`: ten held-out contiguous trajectory blocks (39,034 train / 4,450 test).
+- `original`: unmodified files, kept only to reproduce the earlier results.
+
+| Test MAE | Original (test in train) | Duplicate-free | Held-out blocks A / B / C |
+| :--- | :---: | :---: | :---: |
+| Linear Regression (Adam) | 4.46 | 4.17 | 4.14 / 4.57 / 4.42 |
+| Adaptive Hoeffding Tree | 5.78 | 5.46 | 6.31 / 5.56 / 5.79 |
+| Sequential MLP | 4.04 | 3.97 | 4.46 / 3.89 / 4.24 |
+| Sequential 5× MLP Ensemble | 3.93 | 3.54 | 4.04 / 3.76 / 4.02 |
+| LWPR | 2.77 | 2.89 | 2.81 / 3.41 / 3.16 |
+| Mondrian Forest | 1.88 | 2.18 | 2.39 / 2.52 / 2.38 |
+| **kCELL** | 0.91 | 1.28 | 2.82 / 2.85 / 2.90 |
+| **gpCELL** | 0.38 | **1.03** | 4.58 / 4.50 / 4.35 |
+| *Global RLS* | – | 1.90 | 1.95 / 1.90 / 1.96 |
+| *3-NN, standardized inputs (offline)* | – | 0.66 | 1.43 / 1.63 / 1.45 |
+
+On the duplicate-free split, gpCELL's mean ±2σ coverage is 0.636 (nominal 0.9545), so its intervals are overconfident. Most cells are single runs; AHT, Mondrian Forest, and MLP values on blocks A average 3 seeds. Full values: `eaai_experiments/results_sarcos_clean_summary.json` and `results_E5_sarcos_references.json`. **The outputs saved in the SARCOS notebooks, and the `results_E1_*` / `results_E3_*` files without a split suffix, come from the original split.**
+
+---
+
 ## Paper-to-Repository Correspondence
 
 | Manuscript Element | Description | Code / Notebook / Verified Data |
@@ -33,6 +58,7 @@ The **Context Ensemble Local Learning (CELL)** framework is a parametrically dec
 | **Sec. 3.3, Alg. 2, Table 2** | `gpCELL` local GPs (SMT GPX), `inv_influence`, WTA | `sgp_cell/trainers/online_trainer.py`, `sgp_cell/agents/multioutput_smt_agent.py` |
 | **Sec. 3.4.1, Tables 3–4, Fig. 4, Fig. C.1** | SARCOS 21D → 7D stationary benchmark (`kCELL`, `gpCELL`, classical baselines, PICP & Spearman $\rho$) | `notebooks/final_experiments/online_stationary_modeling/online_stationary_modeling.ipynb`, `notebooks/final_experiments/online_stationary_modeling_gp_cell/online_stationary_modeling.ipynb` |
 | **Sec. 3.4.1, Tables 3–4 (E3)** | Sequential batch-1 MSE MLP & 5× MLP Ensemble on SARCOS | `notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py`, `results_E3_deep_ensemble.json` |
+| **Sec. 3.4.1, Table 3, App. C.1 (E5)** | SARCOS split protocols, global RLS and k-NN references, clean-rerun summary | `notebooks/final_experiments/sarcos_data.py`, `eaai_experiments/exp_E5_sarcos_references.py`, `eaai_experiments/results_sarcos_clean_summary.json` |
 | **Sec. 3.4.1, Table 5 (E1)** | Per-rule ablation of `kCELL` on SARCOS (`float64`) | `notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py`, `results_E1_kcell_ablation.json` |
 | **Sec. 3.4.2, Fig. 5, Fig. C.2** | Non-stationary MuJoCo gravity shifts: Hopper (23,614 steps total) & Inverted Pendulum (10,000 steps/regime) | `notebooks/final_experiments/online_nonstationary_modeling/multidynamics_training_comparison_hopper.ipynb`, `multidynamics_training_comparison_invertedpendulum.ipynb` |
 | **Sec. 4.1–4.2, App. A** | Dense tensor-algebra inference, quasi-LPV OSQP sequential QP, CEM/MPPI, introspective costs | `mpcell/controllers/sqp_controller.py`, `mpcell/controllers/cem_controller.py`, `mpcell/wrappers/batch_prediction_wrapper.py` |
@@ -54,7 +80,8 @@ CELL_mpc_gp/
 ├── notebooks/
 │   └── final_experiments/
 │       ├── custom_regressor_chain.py
-│       ├── eaai_experiments/      # Verified EAAI scripts & JSON results (E1 ablation, E2 MPC noise, E3 MLP, E4 exploration)
+│       ├── sarcos_data.py         # SARCOS protocols (duplicate-free, held-out blocks, original)
+│       ├── eaai_experiments/      # EAAI scripts & JSON results (E1 ablation, E2 MPC noise, E3 MLP, E4 exploration, E5 references)
 │       ├── online_stationary_modeling/          # SARCOS 21D->7D stationary kCELL & baselines + datasets
 │       ├── online_stationary_modeling_gp_cell/  # SARCOS 21D->7D gpCELL + PICP calibration + datasets
 │       ├── online_nonstationary_modeling/       # MuJoCo Hopper (14D) & Inverted Pendulum (5D) gravity/mass shifts
@@ -87,13 +114,13 @@ pip install -r requirements.txt
 
 ## Reproducing the EAAI Benchmark Scripts (`E1`, `E2`, `E3`, `E4`)
 
-All four standalone scripts in `notebooks/final_experiments/eaai_experiments/` use relative paths and write verified JSON summaries directly alongside the scripts.
+All four standalone scripts in `notebooks/final_experiments/eaai_experiments/` use relative paths and write JSON summaries directly alongside the scripts. `E1` and `E3` use the duplicate-free SARCOS split by default; `exp_E5_sarcos_references.py` computes the global RLS and nearest-neighbour references. The `E1` and `E3` tables below report the **original split** (`--split original`).
 
 ### 1. `E3` — Sequential Batch-1 MSE MLP & 5× MLP Ensemble on SARCOS (Tables 3 & 4)
 Evaluates PyTorch `Sequential MLP (2×128, batch-1 MSE)` and `Sequential 5× MLP Ensemble (batch-1 MSE, epistemic disagreement only, without replay or Gaussian NLL heads)` with online Welford input/output standardization on the exact 44,484-step single-pass SARCOS stream and 4,449-sample test set:
 
 ```bash
-python notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py
+python notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py --split original
 ```
 
 | Model | Signed-Mean Preq. Err. (Exact Preq. MAE) | Test MAE | Test RMSE | Mean $\pm 2\sigma$ Marginal PICP | Per-Sample Mean Spearman $\rho$ |
@@ -107,7 +134,7 @@ python notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.
 Isolates each social and geometric mechanism (*gain guard*, RLS forgetting $\gamma$, Welford covariance update, *Uselessness* pruning) over the full 44,484-step SARCOS stream (3-thread CPU, Intel Core Ultra 9 185H):
 
 ```bash
-python notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py --threads 3
+python notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py --threads 3 --split original
 ```
 
 | Variant | Preq. Err. | Exact Preq. MAE | Test MAE | Test RMSE | Active Agents |
@@ -143,10 +170,10 @@ python notebooks/final_experiments/eaai_experiments/exp_E4_pendulum_exploration_
 
 | Strategy | Coverage (%) | Per-Seed Coverage (Seeds 42–46) | Held-out Test MAE (27k states) | Final Agents |
 | :--- | :---: | :---: | :---: | :---: |
-| Full Exploitation | 6.8 ± 4.1 | `1.1, 6.6, 8.2, 13.6, 4.8` | 0.172 ± 0.089 | 106 ± 44 |
-| Random Uniform | 37.4 ± 15.2 | `61.9, 25.4, 47.7, 30.8, 21.1` | 0.077 ± 0.030 | 210 ± 37 |
-| **Distance (ours)** | **62.2 ± 9.3** | `77.8, 59.6, 60.0, 49.2, 64.4` *(5/5 wins vs. Uniform: +12.3 to +43.3 pts)* | **0.035 ± 0.012** | 343 ± 53 |
-| **Disagreement (ours)** | **69.6 ± 9.6** | `77.3, 75.9, 57.1, 58.7, 79.1` *(5/5 wins vs. Uniform: +9.4 to +58.0 pts)* | **0.026 ± 0.008** | 372 ± 40 |
+| Full Exploitation | 6.8 ± 4.6 | `1.1, 6.6, 8.2, 13.6, 4.8` | 0.172 ± 0.099 | 106 ± 50 |
+| Random Uniform | 37.4 ± 17.0 | `61.9, 25.4, 47.7, 30.8, 21.1` | 0.077 ± 0.034 | 210 ± 42 |
+| **Distance (ours)** | **62.2 ± 10.3** | `77.8, 59.6, 60.0, 49.2, 64.4` *(5/5 wins vs. Uniform: +12.3 to +43.3 pts)* | **0.035 ± 0.014** | 343 ± 59 |
+| **Disagreement (ours)** | **69.6 ± 10.8** | `77.3, 75.9, 57.1, 58.7, 79.1` *(5/5 wins vs. Uniform: +9.4 to +58.0 pts)* | **0.026 ± 0.009** | 372 ± 44 |
 
 ---
 

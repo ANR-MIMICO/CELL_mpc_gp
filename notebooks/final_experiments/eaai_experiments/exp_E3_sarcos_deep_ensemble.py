@@ -2,20 +2,24 @@
 Experiment E3 (EAAI): Modern Neural Streaming Baselines on SARCOS (21D -> 7D)
 - Online MLP (Adam, 2x128 ReLU, online running standardization)
 - Online Deep Ensemble (5 independent MLPs, predictive mean & variance, PICP +-2sigma)
-Uses the exact same single-pass SARCOS stream (44,484 train / 4,449 test) as kCELL & gpCELL.
+Uses the same single-pass SARCOS stream as kCELL & gpCELL.
+Default protocol: duplicate-free split (--split original reproduces the earlier results).
 """
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
 
 import numpy as np
-import scipy.io
 import scipy.stats
 import torch
 import torch.nn as nn
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 from tqdm import trange
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sarcos_data import SPLITS, load_sarcos_raw
 
 
 class RunningStandardizer:
@@ -55,9 +59,8 @@ class MLP(nn.Module):
         return self.net(x)
 
 
-def load_sarcos(dataset_dir: Path):
-    train = scipy.io.loadmat(dataset_dir / "sarcos_inv.mat")["sarcos_inv"]
-    test = scipy.io.loadmat(dataset_dir / "sarcos_inv_test.mat")["sarcos_inv_test"]
+def load_sarcos(dataset_dir: Path, split: str = "duplicate_free"):
+    train, test = load_sarcos_raw(dataset_dir, split)
     X_train, y_train = train[:, :21].astype(np.float64), train[:, 21:].astype(np.float64)
     X_test, y_test = test[:, :21].astype(np.float64), test[:, 21:].astype(np.float64)
     return X_train, y_train, X_test, y_test
@@ -182,13 +185,14 @@ def run_online_neural(
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-steps", type=int, default=0, help="0 = full 44,484 stream")
+    parser.add_argument("--max-steps", type=int, default=0, help="0 = full training stream")
+    parser.add_argument("--split", choices=SPLITS, default="duplicate_free", help="SARCOS protocol (see sarcos_data.py)")
     parser.add_argument("--lr", type=float, default=1e-3)
     args = parser.parse_args()
 
     here = Path(__file__).resolve().parent
     ds_dir = here.parent / "online_stationary_modeling_gp_cell" / "datasets"
-    X_train, y_train, X_test, y_test = load_sarcos(ds_dir)
+    X_train, y_train, X_test, y_test = load_sarcos(ds_dir, args.split)
     if args.max_steps > 0:
         X_train, y_train = X_train[: args.max_steps], y_train[: args.max_steps]
 
@@ -197,7 +201,9 @@ def main():
     res_ens = run_online_neural(X_train, y_train, X_test, y_test, n_members=5, lr=args.lr)
 
     out = {"online_mlp": res_mlp, "deep_ensemble_5": res_ens}
-    out_path = here / "results_E3_deep_ensemble.json"
+    # The file without suffix holds the earlier results on the original split.
+    suffix = "" if args.split == "original" else f"_{args.split}"
+    out_path = here / f"results_E3_deep_ensemble{suffix}.json"
     out_path.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print("\n=== E3 SUMMARY ===")
     for k, v in out.items():

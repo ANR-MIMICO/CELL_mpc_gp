@@ -6,7 +6,10 @@ scikit-learn>=1.5.0
 pandas>=2.2.0
 
 # Online learning, Gaussian Processes & spatial trees
-smt>=2.9.0
+# gpCELL needs these versions: it fails with smt 2.15.1, and smt 2.9.4 fails with recent jenn releases.
+smt==2.9.4
+jenn<2
+egobox==0.27.1  # used for the clean SARCOS reruns; the version of the original runs is unknown
 gpytorch>=1.13.0
 botorch>=0.14.0
 river>=0.22.0

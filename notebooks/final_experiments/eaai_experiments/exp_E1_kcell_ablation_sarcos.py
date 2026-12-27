@@ -6,6 +6,7 @@ Isolates the exact individual impact of kCELL's mechanisms:
   3. w/o Creation Gain Guard (gain_th = -1e9)
   4. w/o RLS Forgetting (pure OLS: forgetting = 1.0)
   5. w/o Welford Shape Update (agent ellipsoids frozen at creation)
+Default protocol: duplicate-free split (--split original reproduces the earlier results).
 """
 import argparse
 import json
@@ -14,7 +15,6 @@ import time
 from pathlib import Path
 
 import numpy as np
-import scipy.io
 import torch
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 from tqdm import trange
@@ -24,6 +24,9 @@ CELL_ROOT = Path(__file__).resolve().parents[3]
 if str(CELL_ROOT) not in sys.path:
     sys.path.insert(0, str(CELL_ROOT))
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from sarcos_data import SPLITS, load_sarcos_raw
 from cell.agents.linear_agent import LinearAgent
 from cell.trainers.online_trainer import OnlineTrainer
 from mpcell.wrappers.batch_prediction_wrapper import LinearBatchPredictorWrapper
@@ -35,9 +38,8 @@ class FrozenShapeLinearAgent(LinearAgent):
         return super().learn_one(x_new, y_new, update_model=update_model, update_spatialization=False)
 
 
-def load_sarcos(dataset_dir: Path):
-    train = scipy.io.loadmat(dataset_dir / "sarcos_inv.mat")["sarcos_inv"]
-    test = scipy.io.loadmat(dataset_dir / "sarcos_inv_test.mat")["sarcos_inv_test"]
+def load_sarcos(dataset_dir: Path, split: str = "duplicate_free"):
+    train, test = load_sarcos_raw(dataset_dir, split)
     # Keep native float64 from .mat matching online_stationary_modeling.ipynb (crucial for RLS numerical stability)
     X_train = torch.as_tensor(train[:, :21], dtype=torch.float64)
     y_train = torch.as_tensor(train[:, 21:], dtype=torch.float64)
@@ -134,7 +136,8 @@ def run_variant(name: str, cfg: dict, X_train: torch.Tensor, y_train: torch.Tens
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-steps", type=int, default=0, help="0 = full 44,484 stream")
+    parser.add_argument("--max-steps", type=int, default=0, help="0 = full training stream")
+    parser.add_argument("--split", choices=SPLITS, default="duplicate_free", help="SARCOS protocol (see sarcos_data.py)")
     parser.add_argument("--only", type=str, default="", help="Comma-separated variant keys")
     parser.add_argument("--out", type=str, default="", help="Optional custom JSON output path")
     parser.add_argument("--threads", type=int, default=2)
@@ -143,7 +146,7 @@ def main():
     torch.set_num_threads(args.threads)
     here = Path(__file__).resolve().parent
     ds_dir = here.parent / "online_stationary_modeling_gp_cell" / "datasets"
-    X_train, y_train, X_test, y_test = load_sarcos(ds_dir)
+    X_train, y_train, X_test, y_test = load_sarcos(ds_dir, args.split)
     if args.max_steps > 0:
         X_train, y_train = X_train[: args.max_steps], y_train[: args.max_steps]
 
@@ -156,12 +159,14 @@ def main():
     }
 
     selected = [k.strip() for k in args.only.split(",") if k.strip()] if args.only else list(variants.keys())
+    # The files without suffix hold the earlier results on the original split.
+    suffix = "" if args.split == "original" else f"_{args.split}"
     if args.out:
         out_path = Path(args.out)
     elif len(selected) == 1:
-        out_path = here / f"results_E1_{selected[0]}.json"
+        out_path = here / f"results_E1_{selected[0]}{suffix}.json"
     else:
-        out_path = here / "results_E1_kcell_ablation.json"
+        out_path = here / f"results_E1_kcell_ablation{suffix}.json"
     results = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {}
 
     for key in selected:

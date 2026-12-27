@@ -1,0 +1,107 @@
+{
+  "duplicate_free": {
+    "n_train": 40035,
+    "n_test": 4449,
+    "global_rls": {
+      "test_mae": 1.8994,
+      "test_rmse": 2.6304,
+      "preq_mae_mean": 1.9037
+    },
+    "knn1_raw": {
+      "test_mae": 1.343,
+      "test_rmse": 2.0973
+    },
+    "knn1_standardized": {
+      "test_mae": 1.0273,
+      "test_rmse": 1.54
+    },
+    "knn3_standardized": {
+      "test_mae": 0.6577,
+      "test_rmse": 1.0115
+    }
+  },
+  "blocks_A": {
+    "n_train": 39034,
+    "n_test": 4450,
+    "global_rls": {
+      "test_mae": 1.9478,
+      "test_rmse": 2.7193,
+      "preq_mae_mean": 1.8997
+    },
+    "knn1_raw": {
+      "test_mae": 1.8821,
+      "test_rmse": 2.7007
+    },
+    "knn1_standardized": {
+      "test_mae": 1.6442,
+      "test_rmse": 2.3414
+    },
+    "knn3_standardized": {
+      "test_mae": 1.4279,
+      "test_rmse": 2.0664
+    }
+  },
+  "blocks_B": {
+    "n_train": 39034,
+    "n_test": 4450,
+    "global_rls": {
+      "test_mae": 1.9018,
+      "test_rmse": 2.5863,
+      "preq_mae_mean": 1.903
+    },
+    "knn1_raw": {
+      "test_mae": 2.0655,
+      "test_rmse": 2.9253
+    },
+    "knn1_standardized": {
+      "test_mae": 1.7837,
+      "test_rmse": 2.5521
+    },
+    "knn3_standardized": {
+      "test_mae": 1.6285,
+      "test_rmse": 2.3705
+    }
+  },
+  "blocks_C": {
+    "n_train": 39034,
+    "n_test": 4450,
+    "global_rls": {
+      "test_mae": 1.957,
+      "test_rmse": 2.7376,
+      "preq_mae_mean": 1.8922
+    },
+    "knn1_raw": {
+      "test_mae": 1.8496,
+      "test_rmse": 2.6866
+    },
+    "knn1_standardized": {
+      "test_mae": 1.6082,
+      "test_rmse": 2.3516
+    },
+    "knn3_standardized": {
+      "test_mae": 1.4528,
+      "test_rmse": 2.1295
+    }
+  },
+  "original": {
+    "n_train": 44484,
+    "n_test": 4449,
+    "global_rls": {
+      "test_mae": 1.8989,
+      "test_rmse": 2.6298,
+      "preq_mae_mean": 1.9025
+    },
+    "knn1_raw": {
+      "test_mae": 0.0,
+      "test_rmse": 0.0
+    },
+    "knn1_standardized": {
+      "test_mae": 0.0,
+      "test_rmse": 0.0
+    },
+    "knn3_standardized": {
+      "test_mae": 0.386,
+      "test_rmse": 0.6466
+    }
+  }
+}

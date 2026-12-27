@@ -9,7 +9,7 @@ Official companion code and reproducibility archive for the manuscript:
 > **Kernelized Context Ensemble Local Learning: Decentralized Local Expert Agents for Predictive Control and Uncertainty-Aware Online Modeling**  
 > Clément Blanco-Volle, Paul Saves, Nicolas Verstaevel, Stéphanie Combettes, and Michel Povlovitsch Seixas  
 > *IRIT (UMR 5505 CNRS, Université de Toulouse / Université Toulouse Capitole) · AUMOVIO · UMMISCO (IRD, Sorbonne Université)*  
-> *Submitted to Engineering Applications of Artificial Intelligence (Elsevier).*
+> *Manuscript in preparation for Engineering Applications of Artificial Intelligence (Elsevier).*
 
 This archive consolidates the core PyTorch/SMT implementations from Clément Blanco-Volle's doctoral dissertation (*Adaptive control through socially emergent learning of an ensemble of local expert agents*, Université de Toulouse, 2026, NNT: `2026UTLSS077`, [`tel-05882018`](https://theses.hal.science/tel-05882018/)) together with the full reproducible benchmark suites and the supplementary ablation, neural-baseline, noisy-sensor MPC, and Pendulum exploration scripts (`E1`, `E2`, `E3`, `E4`).
 
@@ -60,6 +60,7 @@ On the duplicate-free split, gpCELL's mean ±2σ coverage is 0.636 (nominal 0.95
 | **Sec. 3.4.1, Tables 3–4 (E3)** | Sequential batch-1 MSE MLP & 5× MLP Ensemble on SARCOS | `notebooks/final_experiments/eaai_experiments/exp_E3_sarcos_deep_ensemble.py`, `results_E3_deep_ensemble.json` |
 | **Sec. 3.4.1, Table 3, App. C.1 (E5)** | SARCOS split protocols, global RLS and k-NN references, clean-rerun summary | `notebooks/final_experiments/sarcos_data.py`, `eaai_experiments/exp_E5_sarcos_references.py`, `eaai_experiments/results_sarcos_clean_summary.json` |
 | **Sec. 3.4.1, Table 5 (E1)** | Per-rule ablation of `kCELL` on SARCOS (`float64`) | `notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py`, `results_E1_kcell_ablation.json` |
+| **Sec. 3.4.2, App. C.4 (E6)** | Hopper gravity controls: own policy per gravity, shared policy, identical inputs | `notebooks/final_experiments/eaai_experiments/exp_E6_hopper_gravity_controls.py`, `results_E6_hopper_gravity_controls.json` |
 | **Sec. 3.4.2, Fig. 5, Fig. C.2** | Non-stationary MuJoCo gravity shifts: Hopper (23,614 steps total) & Inverted Pendulum (10,000 steps/regime) | `notebooks/final_experiments/online_nonstationary_modeling/multidynamics_training_comparison_hopper.ipynb`, `multidynamics_training_comparison_invertedpendulum.ipynb` |
 | **Sec. 4.1–4.2, App. A** | Dense tensor-algebra inference, quasi-LPV OSQP sequential QP, CEM/MPPI, introspective costs | `mpcell/controllers/sqp_controller.py`, `mpcell/controllers/cem_controller.py`, `mpcell/wrappers/batch_prediction_wrapper.py` |
 | **Sec. 4.3.1, Fig. A.2** | Indicative GPU brute-force vs. Python R-Tree micro-benchmark | `notebooks/final_experiments/gpu_vs_trees/benchmark_gpu_rtree.ipynb`, `benchmark_gpu_rtree_uniform.ipynb` |
@@ -114,7 +115,7 @@ pip install -r requirements.txt
 
 ## Reproducing the EAAI Benchmark Scripts (`E1`, `E2`, `E3`, `E4`)
 
-All four standalone scripts in `notebooks/final_experiments/eaai_experiments/` use relative paths and write JSON summaries directly alongside the scripts. `E1` and `E3` use the duplicate-free SARCOS split by default; `exp_E5_sarcos_references.py` computes the global RLS and nearest-neighbour references. The `E1` and `E3` tables below report the **original split** (`--split original`).
+The standalone scripts in `notebooks/final_experiments/eaai_experiments/` use relative paths and write JSON summaries directly alongside the scripts. `E1` and `E3` use the duplicate-free SARCOS split by default; `exp_E5_sarcos_references.py` computes the global RLS and nearest-neighbour references. The `E1` and `E3` tables below report the **original split** (`--split original`).
 
 ### 1. `E3` — Sequential Batch-1 MSE MLP & 5× MLP Ensemble on SARCOS (Tables 3 & 4)
 Evaluates PyTorch `Sequential MLP (2×128, batch-1 MSE)` and `Sequential 5× MLP Ensemble (batch-1 MSE, epistemic disagreement only, without replay or Gaussian NLL heads)` with online Welford input/output standardization on the exact 44,484-step single-pass SARCOS stream and 4,449-sample test set:
@@ -137,7 +138,7 @@ Isolates each social and geometric mechanism (*gain guard*, RLS forgetting $\gam
 python notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py --threads 3 --split original
 ```
 
-The `past_only_baseline` variant (`--only past_only_baseline`) fits the short-term Ridge baseline without the current sample. With unchanged thresholds, duplicate-free test MAE rises from 1.28 to 2.07, and held-out block MAE from 2.82–2.90 to 5.12–6.39 (single runs).
+The `past_only_baseline` variant (`--only past_only_baseline`) fits the short-term Ridge baseline without the current sample. With unchanged thresholds, duplicate-free test MAE rises from 1.28 to 2.07, and held-out block MAE from 2.82–2.90 to 5.12–6.39 (single runs). `past_only_baseline_retuned` uses the settings selected on the prequential error of 5,000 training samples: prequential MAE improves (2.22 vs. 3.43), but test MAE rises to 4.47 and 7.03–8.02.
 
 | Variant | Preq. Err. | Exact Preq. MAE | Test MAE | Test RMSE | Active Agents |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -197,7 +198,7 @@ If you use this code or experimental benchmarks in your research, please cite:
 @article{blancovolle2026cell,
   title   = {Kernelized Context Ensemble Local Learning: Decentralized Local Expert Agents for Predictive Control and Uncertainty-Aware Online Modeling},
   author  = {Blanco-Volle, Cl{\'e}ment and Saves, Paul and Verstaevel, Nicolas and Combettes, St{\'e}phanie and Povlovitsch Seixas, Michel},
-  journal = {Engineering Applications of Artificial Intelligence (submitted)},
+  journal = {Engineering Applications of Artificial Intelligence (in preparation)},
   year    = {2026},
   url     = {https://github.com/ANR-MIMICO/CELL_mpc_gp}
 }

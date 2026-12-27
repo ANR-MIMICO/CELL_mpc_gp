@@ -6,7 +6,8 @@ Isolates the exact individual impact of kCELL's mechanisms:
   3. w/o Creation Gain Guard (gain_th = -1e9)
   4. w/o RLS Forgetting (pure OLS: forgetting = 1.0)
   5. w/o Welford Shape Update (agent ellipsoids frozen at creation)
-  6. Past-only baseline (short-term Ridge baseline fitted without the current sample)
+  6. Past-only baseline (short-term Ridge baseline fitted without the current sample),
+     with unchanged settings and with settings retuned on prequential error
 Default protocol: duplicate-free split (--split original reproduces the earlier results).
 """
 import argparse
@@ -165,6 +166,7 @@ def main():
         "no_rls_forgetting": dict(agent_cls=LinearAgent, confidence_destroy_th=0.0, gain_th=0.6, forgetting=1.0),
         "no_welford_shape": dict(agent_cls=FrozenShapeLinearAgent, confidence_destroy_th=0.0, gain_th=0.6, forgetting=0.99),
         "past_only_baseline": dict(trainer_cls=PastOnlyBaselineTrainer, agent_cls=LinearAgent, confidence_destroy_th=0.0, gain_th=0.6, forgetting=0.99),
+        "past_only_baseline_retuned": dict(trainer_cls=PastOnlyBaselineTrainer, agent_cls=LinearAgent, confidence_destroy_th=1e9, gain_th=-1e9, forgetting=0.99),
     }
 
     selected = [k.strip() for k in args.only.split(",") if k.strip()] if args.only else list(variants.keys())

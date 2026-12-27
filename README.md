@@ -137,6 +137,8 @@ Isolates each social and geometric mechanism (*gain guard*, RLS forgetting $\gam
 python notebooks/final_experiments/eaai_experiments/exp_E1_kcell_ablation_sarcos.py --threads 3 --split original
 ```
 
+The `past_only_baseline` variant (`--only past_only_baseline`) fits the short-term Ridge baseline without the current sample. With unchanged thresholds, duplicate-free test MAE rises from 1.28 to 2.07, and held-out block MAE from 2.82–2.90 to 5.12–6.39 (single runs).
+
 | Variant | Preq. Err. | Exact Preq. MAE | Test MAE | Test RMSE | Active Agents |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `full_kcell` *(reference)* | 1.72 | 3.39 | 0.896 | 1.908 | 1,323 |

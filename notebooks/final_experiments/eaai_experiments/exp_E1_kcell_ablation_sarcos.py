@@ -6,6 +6,7 @@ Isolates the exact individual impact of kCELL's mechanisms:
   3. w/o Creation Gain Guard (gain_th = -1e9)
   4. w/o RLS Forgetting (pure OLS: forgetting = 1.0)
   5. w/o Welford Shape Update (agent ellipsoids frozen at creation)
+  6. Past-only baseline (short-term Ridge baseline fitted without the current sample)
 Default protocol: duplicate-free split (--split original reproduces the earlier results).
 """
 import argparse
@@ -36,6 +37,13 @@ class FrozenShapeLinearAgent(LinearAgent):
     """Ablation variant: updates RLS internal model normally, but freezes Welford (mu, Sigma)."""
     def learn_one(self, x_new, y_new, update_model=True, update_spatialization=True):
         return super().learn_one(x_new, y_new, update_model=update_model, update_spatialization=False)
+
+
+class PastOnlyBaselineTrainer(OnlineTrainer):
+    """Fits the short-term baseline on past samples only (the reference trainer includes the current one)."""
+    def _local_baseline(self, x_test):
+        X, y = self.short_term_buffer_data
+        return self.agent_cls(X[:-1], y[:-1], **self.agent_kwargs).predict_one(x_test)
 
 
 def load_sarcos(dataset_dir: Path, split: str = "duplicate_free"):
@@ -73,7 +81,7 @@ def run_variant(name: str, cfg: dict, X_train: torch.Tensor, y_train: torch.Tens
     torch.manual_seed(42)
     np.random.seed(42)
 
-    trainer = OnlineTrainer(
+    trainer = cfg.get("trainer_cls", OnlineTrainer)(
         in_dim=in_dim,
         out_dim=out_dim,
         agent_cls=cfg["agent_cls"],
@@ -156,6 +164,7 @@ def main():
         "no_gain_guard": dict(agent_cls=LinearAgent, confidence_destroy_th=0.0, gain_th=-1e9, forgetting=0.99),
         "no_rls_forgetting": dict(agent_cls=LinearAgent, confidence_destroy_th=0.0, gain_th=0.6, forgetting=1.0),
         "no_welford_shape": dict(agent_cls=FrozenShapeLinearAgent, confidence_destroy_th=0.0, gain_th=0.6, forgetting=0.99),
+        "past_only_baseline": dict(trainer_cls=PastOnlyBaselineTrainer, agent_cls=LinearAgent, confidence_destroy_th=0.0, gain_th=0.6, forgetting=0.99),
     }
 
     selected = [k.strip() for k in args.only.split(",") if k.strip()] if args.only else list(variants.keys())

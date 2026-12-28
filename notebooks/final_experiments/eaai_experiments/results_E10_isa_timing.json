@@ -1,0 +1,194 @@
+[
+ {
+  "method": "oracle",
+  "seed": 42,
+  "ms_mean": 6.973107320871869,
+  "ms_p95": 11.127775031491181,
+  "cl_cost_mean": 3.7380524494535305,
+  "final_agents": 0
+ },
+ {
+  "method": "rls_1.0",
+  "seed": 42,
+  "ms_mean": 2.751685356010317,
+  "ms_p95": 5.167595046805217,
+  "cl_cost_mean": 4.127453216203024,
+  "final_agents": 1
+ },
+ {
+  "method": "rls_0.99",
+  "seed": 42,
+  "ms_mean": 2.764135712225522,
+  "ms_p95": 4.914035034016705,
+  "cl_cost_mean": 3.8754042038280043,
+  "final_agents": 1
+ },
+ {
+  "method": "kcell_nom",
+  "seed": 42,
+  "ms_mean": 18.873227677353757,
+  "ms_p95": 25.808179960586124,
+  "cl_cost_mean": 4.630684836562368,
+  "final_agents": 77
+ },
+ {
+  "method": "kcell_kreg1",
+  "seed": 42,
+  "ms_mean": 16.68210518005903,
+  "ms_p95": 23.251640016678717,
+  "cl_cost_mean": 5.107387648493638,
+  "final_agents": 61
+ },
+ {
+  "method": "kcell_kreg5",
+  "seed": 42,
+  "ms_mean": 18.431032499522967,
+  "ms_p95": 25.252189952880137,
+  "cl_cost_mean": 6.077105156605686,
+  "final_agents": 62
+ },
+ {
+  "method": "kcell_kreg1_hi",
+  "seed": 42,
+  "ms_mean": 18.381008750813116,
+  "ms_p95": 25.53859498584643,
+  "cl_cost_mean": 10.442797777163989,
+  "final_agents": 65
+ },
+ {
+  "method": "kcell_kreg5_hi",
+  "seed": 42,
+  "ms_mean": 18.508215355541324,
+  "ms_p95": 25.639574934029948,
+  "cl_cost_mean": 6.366198392299118,
+  "final_agents": 61
+ },
+ {
+  "method": "oracle",
+  "seed": 43,
+  "ms_mean": 7.0070401790352275,
+  "ms_p95": 11.29341500927694,
+  "cl_cost_mean": 3.6299215930206032,
+  "final_agents": 0
+ },
+ {
+  "method": "rls_1.0",
+  "seed": 43,
+  "ms_mean": 2.839115892753138,
+  "ms_p95": 5.105934990569948,
+  "cl_cost_mean": 4.087542197842752,
+  "final_agents": 1
+ },
+ {
+  "method": "rls_0.99",
+  "seed": 43,
+  "ms_mean": 2.7612519640700026,
+  "ms_p95": 5.416939978022128,
+  "cl_cost_mean": 3.8040103166407944,
+  "final_agents": 1
+ },
+ {
+  "method": "kcell_nom",
+  "seed": 43,
+  "ms_mean": 17.373904998800885,
+  "ms_p95": 24.08863999589811,
+  "cl_cost_mean": 4.51054352001747,
+  "final_agents": 75
+ },
+ {
+  "method": "kcell_kreg1",
+  "seed": 43,
+  "ms_mean": 19.39789910871436,
+  "ms_p95": 26.3642200443428,
+  "cl_cost_mean": 4.451438848051246,
+  "final_agents": 67
+ },
+ {
+  "method": "kcell_kreg5",
+  "seed": 43,
+  "ms_mean": 17.61399982258029,
+  "ms_p95": 24.875244975555677,
+  "cl_cost_mean": 4.490294380625299,
+  "final_agents": 62
+ },
+ {
+  "method": "kcell_kreg1_hi",
+  "seed": 43,
+  "ms_mean": 18.92144053469695,
+  "ms_p95": 25.33111001248471,
+  "cl_cost_mean": 4.355326703743164,
+  "final_agents": 66
+ },
+ {
+  "method": "kcell_kreg5_hi",
+  "seed": 43,
+  "ms_mean": 18.405098393746552,
+  "ms_p95": 25.883844977943223,
+  "cl_cost_mean": 6.261049244060208,
+  "final_agents": 67
+ },
+ {
+  "method": "oracle",
+  "seed": 44,
+  "ms_mean": 7.256261783082404,
+  "ms_p95": 11.684719996992488,
+  "cl_cost_mean": 3.663621559688726,
+  "final_agents": 0
+ },
+ {
+  "method": "rls_1.0",
+  "seed": 44,
+  "ms_mean": 2.620838751213991,
+  "ms_p95": 4.731239986722357,
+  "cl_cost_mean": 4.304887997415032,
+  "final_agents": 1
+ },
+ {
+  "method": "rls_0.99",
+  "seed": 44,
+  "ms_mean": 2.8476019615482073,
+  "ms_p95": 5.318685018573885,
+  "cl_cost_mean": 3.927381330665412,
+  "final_agents": 1
+ },
+ {
+  "method": "kcell_nom",
+  "seed": 44,
+  "ms_mean": 18.769851428078255,
+  "ms_p95": 24.99966003524604,
+  "cl_cost_mean": 4.03749033334141,
+  "final_agents": 79
+ },
+ {
+  "method": "kcell_kreg1",
+  "seed": 44,
+  "ms_mean": 18.08566499967128,
+  "ms_p95": 25.792919969535422,
+  "cl_cost_mean": 4.480092175882863,
+  "final_agents": 70
+ },
+ {
+  "method": "kcell_kreg5",
+  "seed": 44,
+  "ms_mean": 19.507475895495322,
+  "ms_p95": 26.112175040179864,
+  "cl_cost_mean": 4.899142973172515,
+  "final_agents": 68
+ },
+ {
+  "method": "kcell_kreg1_hi",
+  "seed": 44,
+  "ms_mean": 19.435536069691548,
+  "ms_p95": 25.61776499787811,
+  "cl_cost_mean": 6.651406951552588,
+  "final_agents": 71
+ },
+ {
+  "method": "kcell_kreg5_hi",
+  "seed": 44,
+  "ms_mean": 19.852620895211917,
+  "ms_p95": 26.66740002168808,
+  "cl_cost_mean": 7.4031005664440155,
+  "final_agents": 69
+ }
+]

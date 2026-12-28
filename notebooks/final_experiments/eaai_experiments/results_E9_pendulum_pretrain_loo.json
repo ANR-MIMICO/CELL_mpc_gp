@@ -1,0 +1,36 @@
+{
+  "source": "console log of exp_E9_pendulum_diagnostics.py",
+  "steps": 30000,
+  "pendulum_pretrain_loo": [
+    {
+      "seed": 42,
+      "n2plus": 14443,
+      "loo_pct": 48.14333333333333,
+      "agents": 562
+    },
+    {
+      "seed": 43,
+      "n2plus": 13638,
+      "loo_pct": 45.46,
+      "agents": 593
+    },
+    {
+      "seed": 44,
+      "n2plus": 13644,
+      "loo_pct": 45.48,
+      "agents": 607
+    },
+    {
+      "seed": 45,
+      "n2plus": 14167,
+      "loo_pct": 47.223333333333336,
+      "agents": 581
+    },
+    {
+      "seed": 46,
+      "n2plus": 13923,
+      "loo_pct": 46.41,
+      "agents": 618
+    }
+  ]
+}

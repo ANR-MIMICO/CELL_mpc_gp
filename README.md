@@ -6,7 +6,7 @@
 
 Official companion code and reproducibility archive for the manuscript:
 
-> **Kernelized Context Ensemble Local Learning: Decentralized Local Expert Agents for Predictive Control and Uncertainty-Aware Online Modeling**  
+> **Kernelized Context Ensemble Local Learning: Decentralized Local Expert Agents for Online Modeling and Predictive Control**  
 > Clément Blanco-Volle, Paul Saves, Nicolas Verstaevel, Stéphanie Combettes, and Michel Povlovitsch Seixas  
 > *IRIT (UMR 5505 CNRS, Université de Toulouse / Université Toulouse Capitole) · AUMOVIO · UMMISCO (IRD, Sorbonne Université)*  
 > *Manuscript in preparation for Engineering Applications of Artificial Intelligence (Elsevier).*
@@ -70,6 +70,7 @@ On the duplicate-free split, gpCELL's mean ±2σ coverage is 0.636 (nominal 0.95
 | **App. E.1, Table E.1 (E7)** | Temporally correlated random exploration on Pendulum (covers up to 88.8% vs. 69.6% for Disagreement; lowest test MAE equal) | `notebooks/final_experiments/eaai_experiments/exp_E7_pendulum_correlated_noise.py`, `results_E7_pendulum_correlated_noise.json` |
 | **Sec. 4.3.3, Fig. 8, Fig. E.2** | Conservative single-shot 20-step SQP-OSQP on frozen 533-agent Pendulum model ($\ell_2$ trajectory error plots) | `notebooks/final_experiments/exploitation/train_model_state_spatialized.ipynb`, `conservative_control_exhaustive.ipynb`, `model_state_spatialized.th` |
 | **App. E.2, Table E.3 (E2)** | Initial-state sensor-noise robustness ($\sigma \in \{0, 0.02, 0.05, 0.10\}$, per-coordinate $\ell_1$ MAE, 36,000 rollouts) | `notebooks/final_experiments/eaai_experiments/exp_E2_conservative_mpc_noise.py`, `results_E2_mpc_noise.json` |
+| **App. E.2, Table E.4 (E16)** | Sensor noise on the pendulum angle and velocity, 5 noise seeds | `notebooks/final_experiments/eaai_experiments/exp_E16_angle_noise.py`, `results_E16_angle_noise.json` |
 | **App. D.2, Sec. 3.4.1 (E9)** | Per-rule `kCELL` ablation under Pendulum gravity shifts (5 seeds) and frequency of multi-neighbor feedback | `notebooks/final_experiments/eaai_experiments/exp_E9_pendulum_nonstationary_ablation.py`, `exp_E9_pendulum_diagnostics.py`, `results_E9_*.json` |
 | **Sec. 4.3.4, App. C (E10)** | Closed-loop constrained ISA simulation with live learning (5 seeds; global RLS with forgetting has the lowest cost of the learned models) | `notebooks/final_experiments/eaai_experiments/exp_E10_closed_loop_isa.py`, `results_E10_closed_loop_isa.json`; times with one run at a time: `exp_E10_isa_timing.py`, `results_E10_isa_timing.json` |
 | **Sec. 3.4.1, App. D.1 (E11)** | Online LGP and batch rBCM on SARCOS, cached-precision `kCELL` timing | `notebooks/final_experiments/eaai_experiments/exp_E11_sarcos_local_gp.py`, `exp_E11_sarcos_local_gp_fine.py`, `results_E11_*.json` |
@@ -207,7 +208,7 @@ If you use this code or experimental benchmarks in your research, please cite:
 
 ```bibtex
 @article{blancovolle2026cell,
-  title   = {Kernelized Context Ensemble Local Learning: Decentralized Local Expert Agents for Predictive Control and Uncertainty-Aware Online Modeling},
+  title   = {Kernelized Context Ensemble Local Learning: Decentralized Local Expert Agents for Online Modeling and Predictive Control},
   author  = {Blanco-Volle, Cl{\'e}ment and Saves, Paul and Verstaevel, Nicolas and Combettes, St{\'e}phanie and Povlovitsch Seixas, Michel},
   journal = {Engineering Applications of Artificial Intelligence (in preparation)},
   year    = {2026},

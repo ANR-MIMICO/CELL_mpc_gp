@@ -1,0 +1,222 @@
+[
+ {
+  "model": "ensemble_lr1e4",
+  "split": "blocks",
+  "seed": 42,
+  "mae": 2.4627,
+  "rmse": 3.3744,
+  "preq_mae": 1.502,
+  "agents": null,
+  "seconds": 259
+ },
+ {
+  "model": "kcell_both",
+  "split": "blocks",
+  "mae": 3.2211990574207627,
+  "rmse": 4.906683056912074,
+  "preq_mae": 4.146457293398303,
+  "agents": 1185,
+  "seconds": 562,
+  "seed": 42
+ },
+ {
+  "model": "mlp_lr1e3",
+  "split": "blocks",
+  "mae": 4.799510882189056,
+  "rmse": 6.690353568343339,
+  "preq_mae": 2.5787258762492717,
+  "agents": null,
+  "seconds": 78,
+  "seed": 42
+ },
+ {
+  "model": "mlp_lr1e4",
+  "split": "blocks",
+  "mae": 2.4861547521440106,
+  "rmse": 3.410210691210476,
+  "preq_mae": 1.6056326552954463,
+  "agents": null,
+  "seconds": 64,
+  "seed": 42
+ },
+ {
+  "model": "mlp_lr3e4",
+  "split": "blocks",
+  "mae": 2.7814153450328365,
+  "rmse": 3.8203375791514973,
+  "preq_mae": 1.7259737487662399,
+  "agents": null,
+  "seconds": 72,
+  "seed": 42
+ },
+ {
+  "model": "mlp_replay_lr1e3",
+  "split": "blocks",
+  "mae": 0.8735369849011213,
+  "rmse": 1.1626286956832728,
+  "preq_mae": 1.2724468300333154,
+  "agents": null,
+  "seconds": 68,
+  "seed": 42
+ },
+ {
+  "model": "mlp_replay_lr3e4",
+  "split": "blocks",
+  "mae": 0.9144789940913706,
+  "rmse": 1.2440113448451064,
+  "preq_mae": 1.3825725570817495,
+  "agents": null,
+  "seconds": 69,
+  "seed": 42
+ },
+ {
+  "model": "mlp_lr1e4",
+  "split": "blocksB",
+  "seed": 42,
+  "mae": 2.6941070298178156,
+  "rmse": 3.5837247766654614,
+  "preq_mae": 1.5968696467104144,
+  "agents": null,
+  "seconds": 83
+ },
+ {
+  "model": "mlp_replay_lr1e3",
+  "split": "blocksB",
+  "seed": 42,
+  "mae": 0.9067493515023084,
+  "rmse": 1.2210290500374132,
+  "preq_mae": 1.260583610650346,
+  "agents": null,
+  "seconds": 97
+ },
+ {
+  "model": "mlp_lr1e4",
+  "split": "blocksC",
+  "seed": 42,
+  "mae": 2.7753296799606675,
+  "rmse": 3.74678671368545,
+  "preq_mae": 1.6008240161797695,
+  "agents": null,
+  "seconds": 83
+ },
+ {
+  "model": "mlp_replay_lr1e3",
+  "split": "blocksC",
+  "seed": 42,
+  "mae": 0.8414591580340964,
+  "rmse": 1.1555283355744472,
+  "preq_mae": 1.2633994709786924,
+  "agents": null,
+  "seconds": 97
+ },
+ {
+  "model": "ensemble_lr1e4",
+  "split": "dedup",
+  "seed": 42,
+  "mae": 2.4831,
+  "rmse": 3.3626,
+  "preq_mae": 1.4771,
+  "agents": null,
+  "seconds": 263
+ },
+ {
+  "model": "kcell_both",
+  "split": "dedup",
+  "mae": 1.3351930695102623,
+  "rmse": 2.618632117557627,
+  "preq_mae": 4.112555359946948,
+  "agents": 1117,
+  "seconds": 556,
+  "seed": 42
+ },
+ {
+  "model": "mlp_lr1e3",
+  "split": "dedup",
+  "mae": 3.9650881641661546,
+  "rmse": 5.468038102846658,
+  "preq_mae": 2.437789844733,
+  "agents": null,
+  "seconds": 80,
+  "seed": 42
+ },
+ {
+  "model": "mlp_lr1e4",
+  "split": "dedup",
+  "mae": 2.5359580259932284,
+  "rmse": 3.4382859550638747,
+  "preq_mae": 1.577470391727313,
+  "agents": null,
+  "seconds": 64,
+  "seed": 42
+ },
+ {
+  "model": "mlp_lr1e4",
+  "split": "dedup",
+  "seed": 43,
+  "mae": 2.6926947302291606,
+  "rmse": 3.6426820071916524,
+  "preq_mae": 1.5780329800675845,
+  "agents": null,
+  "seconds": 85
+ },
+ {
+  "model": "mlp_lr1e4",
+  "split": "dedup",
+  "seed": 44,
+  "mae": 2.8155974536595756,
+  "rmse": 3.789107292646052,
+  "preq_mae": 1.5576384618602932,
+  "agents": null,
+  "seconds": 85
+ },
+ {
+  "model": "mlp_lr3e4",
+  "split": "dedup",
+  "mae": 2.628892172761939,
+  "rmse": 3.6287632013396838,
+  "preq_mae": 1.6683634145266328,
+  "agents": null,
+  "seconds": 73,
+  "seed": 42
+ },
+ {
+  "model": "mlp_replay_lr1e3",
+  "split": "dedup",
+  "mae": 0.8121100475419892,
+  "rmse": 1.088688758369698,
+  "preq_mae": 1.2374026481645033,
+  "agents": null,
+  "seconds": 70,
+  "seed": 42
+ },
+ {
+  "model": "mlp_replay_lr1e3",
+  "split": "dedup",
+  "seed": 43,
+  "mae": 0.7746940915794488,
+  "rmse": 1.0492237903932349,
+  "preq_mae": 1.2627078408396741,
+  "agents": null,
+  "seconds": 96
+ },
+ {
+  "model": "mlp_replay_lr1e3",
+  "split": "dedup",
+  "seed": 44,
+  "mae": 0.8080195143250736,
+  "rmse": 1.086640226977163,
+  "preq_mae": 1.2548742155807537,
+  "agents": null,
+  "seconds": 100
+ },
+ {
+  "model": "mlp_replay_lr3e4",
+  "split": "dedup",
+  "mae": 0.8049232421126796,
+  "rmse": 1.0984760763817527,
+  "preq_mae": 1.355567851114994,
+  "agents": null,
+  "seconds": 69,
+  "seed": 42
+ }
+]

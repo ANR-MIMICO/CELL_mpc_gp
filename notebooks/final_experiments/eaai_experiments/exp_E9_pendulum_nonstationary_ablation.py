@@ -44,7 +44,7 @@ def run_global_rls(job):
         obs, _ = env.reset(seed=100 * st_idx + seed)
         preq = []
         for _ in range(steps_per_stage):
-            a = process.sample()
+            a = np.clip(process.sample(), -2, 2)  # torque actually applied by the environment
             nxt, _, done, truncated, _ = env.step(a)
             x = np.hstack([obs, a, 1.0])
             y = nxt - obs

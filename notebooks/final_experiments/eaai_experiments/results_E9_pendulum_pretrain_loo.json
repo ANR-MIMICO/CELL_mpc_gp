@@ -1,36 +1,56 @@
 {
-  "source": "console log of exp_E9_pendulum_diagnostics.py",
-  "steps": 30000,
-  "pendulum_pretrain_loo": [
-    {
-      "seed": 42,
-      "n2plus": 14443,
-      "loo_pct": 48.14333333333333,
-      "agents": 562
-    },
-    {
-      "seed": 43,
-      "n2plus": 13638,
-      "loo_pct": 45.46,
-      "agents": 593
-    },
-    {
-      "seed": 44,
-      "n2plus": 13644,
-      "loo_pct": 45.48,
-      "agents": 607
-    },
-    {
-      "seed": 45,
-      "n2plus": 14167,
-      "loo_pct": 47.223333333333336,
-      "agents": 581
-    },
-    {
-      "seed": 46,
-      "n2plus": 13923,
-      "loo_pct": 46.41,
-      "agents": 618
-    }
-  ]
+ "source": "run_pendulum_pretrain_loo of exp_E9_pendulum_diagnostics.py (torque clipped to [-2, 2])",
+ "steps": 30000,
+ "pendulum_pretrain_loo": [
+  {
+   "seed": 42,
+   "n0": 4513,
+   "n1": 11979,
+   "n2plus": 13508,
+   "total": 30000,
+   "loo_pct": 45.026666666666664,
+   "agents": 515,
+   "elapsed_s": 341.6
+  },
+  {
+   "seed": 43,
+   "n0": 4364,
+   "n1": 10732,
+   "n2plus": 14904,
+   "total": 30000,
+   "loo_pct": 49.68,
+   "agents": 498,
+   "elapsed_s": 343.5
+  },
+  {
+   "seed": 44,
+   "n0": 4555,
+   "n1": 10960,
+   "n2plus": 14485,
+   "total": 30000,
+   "loo_pct": 48.28333333333333,
+   "agents": 503,
+   "elapsed_s": 369.0
+  },
+  {
+   "seed": 45,
+   "n0": 4400,
+   "n1": 11133,
+   "n2plus": 14467,
+   "total": 30000,
+   "loo_pct": 48.223333333333336,
+   "agents": 478,
+   "elapsed_s": 336.5
+  },
+  {
+   "seed": 46,
+   "n0": 4552,
+   "n1": 11182,
+   "n2plus": 14266,
+   "total": 30000,
+   "loo_pct": 47.553333333333335,
+   "agents": 535,
+   "elapsed_s": 380.0
+  }
+ ]
 }

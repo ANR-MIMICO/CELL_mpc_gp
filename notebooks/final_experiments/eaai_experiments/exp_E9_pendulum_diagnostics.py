@@ -79,7 +79,7 @@ def run_pendulum_pretrain_loo(seed):
     nc = [0, 0, 0]
     t0 = time.perf_counter()
     for _ in range(30000):
-        action = process.sample()
+        action = np.clip(process.sample(), -2, 2)  # torque actually applied by the environment
         nxt, _, done, truncated, _ = env.step(action)
         x = torch.as_tensor(np.hstack([obs, action]), dtype=torch.float32).view(1, -1)
         y = torch.as_tensor(nxt - obs, dtype=torch.float32).view(1, -1)
@@ -243,7 +243,7 @@ def run_nonstat_pendulum_ablation(job):
         obs, _ = env.reset(seed=100 * st_idx + seed)
         xs, ys, resets = [], [], []
         for _ in range(steps_per_stage):
-            a = process.sample()
+            a = np.clip(process.sample(), -2, 2)  # torque actually applied by the environment
             nxt, _, done, truncated, _ = env.step(a)
             xs.append(np.hstack([obs, a]).astype(np.float32))
             ys.append((nxt - obs).astype(np.float32))
@@ -253,7 +253,7 @@ def run_nonstat_pendulum_ablation(job):
                 obs, _ = env.reset()
         stream_stages.append((g, np.asarray(xs), np.asarray(ys), resets))
 
-    nc = [0, 0, 0]
+    nc, invalid = [0, 0, 0], 0
     stage_active_mae, stage_preq_mae, stage_post500_mae, stage_agents, stage_pruned = [], [], [], [], []
     t0 = time.perf_counter()
 
@@ -276,8 +276,9 @@ def run_nonstat_pendulum_ablation(job):
 
         Xt, Yt = test_sets[g]
         stage_active_mae.append(eval_batch(t, Xt, Yt))
-        stage_preq_mae.append(float(np.mean(preq_errs)))
-        stage_post500_mae.append(float(np.mean(preq_errs[:500])))
+        stage_preq_mae.append(float(np.nanmean(preq_errs)))  # undefined predictions are counted, not averaged
+        invalid += int(np.isnan(preq_errs).sum())
+        stage_post500_mae.append(float(np.nanmean(preq_errs[:500])))
         stage_agents.append(int(t.n_agents))
         stage_pruned.append(pruned_stage)
 
@@ -292,6 +293,7 @@ def run_nonstat_pendulum_ablation(job):
         "mean_post_shift_500": float(np.mean(stage_post500_mae[1:])),
         "stage_agents": stage_agents,
         "stage_pruned": stage_pruned,
+        "invalid_predictions": invalid,
         "n0": nc[0], "n1": nc[1], "n2plus": nc[2], "loo_pct": 100.0 * nc[2] / tot,
         "elapsed_s": round(time.perf_counter() - t0, 1),
     }

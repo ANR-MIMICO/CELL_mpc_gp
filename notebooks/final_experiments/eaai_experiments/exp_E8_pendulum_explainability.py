@@ -113,7 +113,7 @@ def run(job):
     models = dict(kcell=KCell(), global_rls=GlobalRLS())
     obs, _ = env.reset(seed=seed)
     for _ in range(n_steps):
-        action = process.sample()
+        action = np.clip(process.sample(), -2, 2)  # torque actually applied by the environment
         nxt, _, done, truncated, _ = env.step(action)
         x = np.hstack([obs, action])
         for m in models.values():
